@@ -1,0 +1,40 @@
+# RÔLE    : publier le site à chaque changement de la branche main.
+# REÇOIT  : les fichiers du dépôt, sans les transformer.
+# PRODUIT : le site https://rekocorp.github.io/portfolio/
+name: Publier le site
+
+on:
+  push:
+    branches: [main]
+  # Ajoute un bouton pour relancer la publication à la main, dans l'onglet Actions.
+  workflow_dispatch:
+
+# Le strict nécessaire : ce robot peut lire le code, pas le modifier.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Deux publications en même temps pourraient mélanger deux versions.
+concurrency:
+  group: publication
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.mise-en-ligne.outputs.page_url }}
+    steps:
+      - name: Récupérer les fichiers
+        uses: actions/checkout@v4
+      - name: Préparer GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Emballer le site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - name: Mettre en ligne
+        id: mise-en-ligne
+        uses: actions/deploy-pages@v4

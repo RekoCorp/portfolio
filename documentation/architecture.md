@@ -53,6 +53,7 @@ scripts/afficher-registre.js  dessine le grand sceau, les frises et le bilan
 | `scripts/suivre-visiteur.js` | Menu actif, sceau qui suit la souris |
 | `medias/` | Images, documents, police Archivo et sa licence |
 | `.nojekyll` | Demande à GitHub de publier les fichiers tels quels |
+| `.github/workflows/publier.yml` | Publication automatique à chaque changement de `main` |
 
 ## Les sceaux
 
