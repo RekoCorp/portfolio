@@ -150,7 +150,7 @@ function explorer(monde, altitude, dessiner) {
       const valeurs = lieux.map((lieu) => lieu[cle]);
       const minimum = Math.min(...valeurs);
       const maximum = Math.max(...valeurs);
-      return { milieu: (minimum + maximum) / 2, moitie: (maximum - minimum) / 2 + 1.05 };
+      return { milieu: (minimum + maximum) / 2, moitie: (maximum - minimum) / 2 + 0.75 };
     };
     const largeur = etendue("x");
     const hauteur = etendue("z");

@@ -153,9 +153,9 @@ export function creerReperes(monde, altitude, camera) {
         ...reperesParDetail[detail],
         ...(detail === "domaines" ? reperesParDetail.familles : []),
         ...reperesDesProjets,
-        ...reperesChoisis,
       ];
     visibles.forEach(placerRepere);
+    reperesChoisis.forEach(garderDansEcran);
 
     const traces = document.body.dataset.niveau === "projet"
       ? tracesDuSentier
@@ -176,6 +176,15 @@ export function creerReperes(monde, altitude, camera) {
       const recul = ancrage === "pied" ? "calc(-100% - 18px)" : "-50%";
       element.style.transform = `translate(${pixelX}px, ${pixelY}px) translate(-50%, ${recul})`;
     }
+  }
+
+  // Les trois noms d'un croisement doivent tous se lire, même au bord du monde.
+  function garderDansEcran({ element, x, y, z }) {
+    const [pixelX, pixelY] = camera.projeter(x, y, z);
+    const marge = element.offsetWidth / 2 + 8;
+    const horizontal = Math.min(Math.max(pixelX, marge), innerWidth - marge);
+    element.style.visibility = "visible";
+    element.style.transform = `translate(${horizontal}px, ${pixelY}px) translate(-50%, -50%)`;
   }
 
   return { placer, ouvrirSentier, marquerEtape, montrerCroisement };
