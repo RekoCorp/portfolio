@@ -1,0 +1,9 @@
+[
+  {
+    "titre": "[À COMPLÉTER : la question à trancher]",
+    "options": "[À COMPLÉTER : les choix possibles]",
+    "choix": "[À COMPLÉTER : l'option retenue, et pourquoi]",
+    "risqueAccepte": "[À COMPLÉTER : ce que vous risquiez]",
+    "consequence": "[À COMPLÉTER : ce qui s'est réellement passé]"
+  }
+]
