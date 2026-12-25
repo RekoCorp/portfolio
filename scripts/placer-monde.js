@@ -1,57 +1,112 @@
 /*
   RÔLE    : décider où se trouve chaque lieu. Aucune coordonnée à écrire à la main.
-  REÇOIT  : les territoires et les projets des fichiers JSON.
+  REÇOIT  : les continents et les projets des fichiers JSON.
   PRODUIT : les mêmes, avec une position (x : est-ouest, z : nord-sud).
 
-  Un projet se place entre les domaines qu'il croise.
+  Le premier continent du fichier est au centre : la technologie. Les autres
+  l'entourent. Un projet se dresse dans sa première famille, tourné vers la suivante.
 */
 
-const ECART_MINIMAL = 0.55; // Entre deux montagnes, pour que chacune reste lisible.
-const ANGLE_OR = 2.4; // En radians : répartit des points autour d'un centre sans les aligner.
+const ANGLE_OR = 2.4; // En radians. Comme les graines d'un tournesol : dense, jamais aligné.
+const ESPACE_ENTRE_FAMILLES = 0.35;
+const PLACE_PAR_CONTINENT = 2.25;
+const ECART_ENTRE_PROJETS = 0.5;
+export const TAILLE_DES_PROJETS = 0.8; // Agrandit ou réduit montagnes et sentiers ensemble.
 
-export function placerMonde(listeDesTerritoires, listeDesProjets, ecranVertical) {
-  const territoires = placerTerritoires(listeDesTerritoires, listeDesProjets, ecranVertical);
-  const projets = placerProjets(listeDesProjets, territoires);
-  return { territoires: territoires.map((territoire) => placerNom(territoire, projets)), projets };
+export function placerMonde(listeDesContinents, listeDesProjets, ecranVertical) {
+  const continents = placerContinents(listeDesContinents, ecranVertical);
+  const familles = continents.flatMap((continent) => continent.familles);
+  const projets = placerProjets(listeDesProjets, familles);
+
+  for (const famille of familles) {
+    famille.projets = projets.filter((projet) => projet.familles.includes(famille));
+    placerNom(famille);
+  }
+
+  return {
+    continents,
+    familles,
+    projets,
+    limites: {
+      demiLargeur: Math.max(...familles.map((famille) => Math.abs(famille.x))) + 0.42,
+      demiHauteur: Math.max(...familles.map((famille) => Math.abs(famille.z))) + 0.42,
+    },
+  };
 }
 
-// Les territoires forment un anneau : chacun a deux voisins et un centre commun.
-function placerTerritoires(listeDesTerritoires, listeDesProjets, ecranVertical) {
-  const nombre = listeDesTerritoires.length;
-  // Au-delà de cinq territoires, le monde s'agrandit pour éviter l'entassement.
-  const echelle = Math.max(1, nombre / 5);
-  const rayonX = (ecranVertical ? 0.66 : 1.3) * echelle;
-  const rayonZ = (ecranVertical ? 1.2 : 0.72) * echelle;
+function placerContinents(liste, ecranVertical) {
+  const [centre, ...autres] = liste;
+  const anneau = repartirSurEllipse(autres.length, ecranVertical);
+  return [
+    placerFamilles(centre, { x: 0, z: 0 }),
+    ...autres.map((continent, rang) => placerFamilles(continent, anneau[rang])),
+  ];
+}
 
-  return listeDesTerritoires.map((territoire, rang) => {
-    const angle = (rang / nombre) * 2 * Math.PI - Math.PI * 0.7;
-    return {
-      ...territoire,
-      x: rayonX * Math.cos(angle),
-      z: rayonZ * Math.sin(angle),
-      nombreProjets: listeDesProjets.filter((projet) => projet.territoires.includes(territoire.id)).length,
-    };
+// L'anneau s'étire dans le sens de l'écran et grandit avec le nombre de continents.
+function repartirSurEllipse(nombre, ecranVertical) {
+  const petitRayon = 0.285 * nombre;
+  const grandRayon = Math.max(0.42 * nombre, petitRayon);
+  const rayonX = ecranVertical ? petitRayon : grandRayon;
+  const rayonZ = ecranVertical ? grandRayon : petitRayon;
+  const point = (angle) => ({ x: rayonX * Math.cos(angle), z: rayonZ * Math.sin(angle) });
+
+  // Des angles égaux entasseraient les continents au bout de l'ellipse : on avance
+  // plutôt d'une même distance le long du bord.
+  const pas = 720;
+  const distances = [0];
+  for (let rang = 1; rang <= pas; rang += 1) {
+    const avant = point(((rang - 1) / pas) * 2 * Math.PI);
+    const apres = point((rang / pas) * 2 * Math.PI);
+    distances.push(distances[rang - 1] + Math.hypot(apres.x - avant.x, apres.z - avant.z));
+  }
+  const tour = distances[pas];
+  const agrandissement = Math.max(1, (nombre * PLACE_PAR_CONTINENT) / tour);
+  return Array.from({ length: nombre }, (_, rang) => {
+    const objectif = ((rang + 0.5) / nombre) * tour;
+    const trouve = distances.findIndex((distance) => distance >= objectif);
+    const { x, z } = point((trouve / pas) * 2 * Math.PI);
+    return { x: x * agrandissement, z: z * agrandissement };
   });
 }
 
-function placerProjets(listeDesProjets, territoires) {
-  const projets = listeDesProjets.map((projet, rang) => {
-    const domaines = territoires.filter((territoire) => projet.territoires.includes(territoire.id));
-    const position = { x: moyenne(domaines, "x"), z: moyenne(domaines, "z") };
+function placerFamilles(continent, centre) {
+  const positions = continent.familles.map((_, rang) => {
+    const rayon = ESPACE_ENTRE_FAMILLES * Math.sqrt(rang + 0.5);
+    return { x: rayon * Math.cos(rang * ANGLE_OR), z: rayon * Math.sin(rang * ANGLE_OR) };
+  });
+  const milieu = { x: moyenne(positions, "x"), z: moyenne(positions, "z") };
 
-    // Seul dans un domaine, il s'écarte du centre pour ne pas cacher son nom.
-    if (domaines.length === 1) {
-      position.x += 0.36 * Math.cos(rang * ANGLE_OR);
-      position.z += 0.36 * Math.sin(rang * ANGLE_OR);
-    }
+  return {
+    ...continent,
+    ...centre,
+    rayon: ESPACE_ENTRE_FAMILLES * Math.sqrt(continent.familles.length) + 0.3,
+    familles: continent.familles.map((famille, rang) => ({
+      ...famille,
+      rang,
+      couleur: continent.couleur,
+      continent: continent.nom,
+      x: centre.x + positions[rang].x - milieu.x,
+      z: centre.z + positions[rang].z - milieu.z,
+    })),
+  };
+}
 
+function placerProjets(liste, toutesLesFamilles) {
+  const projets = liste.map((projet, rang) => {
+    const familles = projet.familles.map((id) => toutesLesFamilles.find((famille) => famille.id === id));
+    const [principale, voisine] = familles;
+    const direction = voisine
+      ? Math.atan2(voisine.z - principale.z, voisine.x - principale.x)
+      : rang * ANGLE_OR;
     return {
       ...projet,
-      ...position,
-      domaines,
-      rayon: 0.36,
+      familles,
+      x: principale.x + 0.16 * Math.cos(direction),
+      z: principale.z + 0.16 * Math.sin(direction),
+      rayon: 0.36 * TAILLE_DES_PROJETS,
       // Plus un projet a d'étapes, plus la montagne est haute.
-      hauteur: Math.min(0.3 + 0.03 * projet.etapes.length, 0.6),
+      hauteur: Math.min(0.3 + 0.03 * projet.etapes.length, 0.6) * TAILLE_DES_PROJETS,
     };
   });
 
@@ -59,16 +114,15 @@ function placerProjets(listeDesProjets, territoires) {
   return projets;
 }
 
-// Le nom d'un territoire s'éloigne de ses montagnes pour rester lisible.
-function placerNom(territoire, projets) {
-  const siens = projets.filter((projet) => projet.territoires.includes(territoire.id));
-  if (siens.length === 0) {
-    return { ...territoire, nomX: territoire.x, nomZ: territoire.z };
-  }
-  const ecartX = territoire.x - moyenne(siens, "x");
-  const ecartZ = territoire.z - moyenne(siens, "z");
-  const recul = 0.13 / Math.max(Math.hypot(ecartX, ecartZ), 0.13);
-  return { ...territoire, nomX: territoire.x + ecartX * recul, nomZ: territoire.z + ecartZ * recul };
+// Le nom d'une famille s'éloigne de sa montagne pour rester lisible.
+function placerNom(famille) {
+  const montagne = famille.projets.find((projet) => projet.familles[0] === famille);
+  const ecartX = montagne ? famille.x - montagne.x : 0;
+  const ecartZ = montagne ? famille.z - montagne.z : 0;
+  const distance = Math.hypot(ecartX, ecartZ);
+  const recul = distance > 0 ? 0.12 / distance : 0;
+  famille.nomX = famille.x + ecartX * recul;
+  famille.nomZ = famille.z + ecartZ * recul;
 }
 
 // Repousse petit à petit les montagnes trop proches l'une de l'autre.
@@ -80,10 +134,10 @@ function ecarterLesProjets(projets) {
         const ecartX = second.x - premier.x || 0.01 * (rang + 1);
         const ecartZ = second.z - premier.z || 0.013;
         const distance = Math.hypot(ecartX, ecartZ);
-        if (distance >= ECART_MINIMAL) {
+        if (distance >= ECART_ENTRE_PROJETS) {
           return;
         }
-        const poussee = (ECART_MINIMAL - distance) / 2 / distance;
+        const poussee = (ECART_ENTRE_PROJETS - distance) / 2 / distance;
         premier.x -= ecartX * poussee;
         premier.z -= ecartZ * poussee;
         second.x += ecartX * poussee;

@@ -1,28 +1,27 @@
 /*
   RÔLE    : calculer l'altitude du monde en tout point.
-  REÇOIT  : les territoires et les projets déjà placés.
+  REÇOIT  : les familles et les projets déjà placés.
   PRODUIT : une fonction altitude(x, z). Zéro = niveau de la mer.
 */
 
 const FOND_MARIN = -0.13;
 
-export function creerAltitude({ territoires, projets }) {
+export function creerAltitude({ familles, projets }) {
   return function altitude(x, z) {
     // Déplacer légèrement le point rend les côtes irrégulières, donc naturelles.
     const xTordu = x + 0.16 * (bruitDetaille(x * 2.1 + 7, z * 2.1) - 0.5);
     const zTordu = z + 0.16 * (bruitDetaille(x * 2.1, z * 2.1 + 19) - 0.5);
 
     let sol = 0;
-    for (const territoire of territoires) {
-      const ampleur = territoire.nombreProjets > 0 ? 0.27 : 0.23;
-      sol += ampleur * colline(xTordu, zTordu, territoire, 0.47);
+    for (const famille of familles) {
+      sol += 0.24 * colline(xTordu, zTordu, famille, 0.4);
     }
     // Un socle sous chaque projet : aucune montagne ne sort seule de l'eau.
     for (const projet of projets) {
-      sol += 0.22 * colline(xTordu, zTordu, projet, 0.45);
+      sol += 0.2 * colline(xTordu, zTordu, projet, 0.36);
     }
 
-    // Plafond : là où deux territoires se touchent, on veut une plaine.
+    // Plafond : là où des familles se touchent, on veut une plaine.
     let hauteur = FOND_MARIN + Math.min(sol, 0.25) + 0.1 * (bruitDetaille(x * 3.4, z * 3.4) - 0.5);
 
     for (const projet of projets) {
@@ -38,7 +37,9 @@ export function creerAltitude({ territoires, projets }) {
 // Vaut 1 au centre, puis descend en douceur vers 0.
 function colline(x, z, centre, rayon) {
   const distanceAuCarre = (x - centre.x) ** 2 + (z - centre.z) ** 2;
-  return Math.exp(-distanceAuCarre / (rayon * rayon));
+  const eloignement = distanceAuCarre / (rayon * rayon);
+  // Très loin, l'effet est nul : éviter ce calcul accélère beaucoup l'ouverture.
+  return eloignement > 9 ? 0 : Math.exp(-eloignement);
 }
 
 // Superpose de grandes formes et des détails de plus en plus fins.

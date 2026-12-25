@@ -1,64 +1,15 @@
 [
   {
-    "id": "portfolio",
-    "nom": "Ce portfolio",
-    "resume": "Remplacer la page qui défile par un monde à explorer.",
-    "territoires": [
-      "numerique",
-      "humain"
-    ],
-    "lien": "https://github.com/RekoCorp/portfolio",
-    "partHumaine": "L'idée de la carte, la direction et les refus.",
-    "partIa": "Le code, le dessin du relief et les tests.",
-    "etapes": [
-      {
-        "type": "probleme",
-        "titre": "Un portfolio classique ne parle pas",
-        "texte": "Une page qui défile aligne des titres et des diplômes. Elle ne montre ni les obstacles, ni ce qu'on en a tiré."
-      },
-      {
-        "type": "decision",
-        "titre": "Ne rien inventer",
-        "texte": "Aucun faux client, aucun faux chiffre. Un territoire sans projet reste vide, et la carte le dit."
-      },
-      {
-        "type": "erreur",
-        "titre": "Le site répondait « 404 »",
-        "texte": "Le code était dans le dépôt, mais rien ne le publiait. Un fichier de publication automatique a réglé le problème."
-      },
-      {
-        "type": "erreur",
-        "titre": "Une adresse trop longue cassait l'affichage",
-        "texte": "La page vide semblait parfaite sur téléphone. Remplie, elle débordait de l'écran. Le défaut est apparu en testant avec de longs textes."
-      },
-      {
-        "type": "decision",
-        "titre": "Tout recommencer",
-        "texte": "La première version était soignée, mais classique et peu parlante. Elle a été remplacée par cette carte."
-      },
-      {
-        "type": "apprentissage",
-        "titre": "Diriger l'IA, c'est aussi refuser",
-        "texte": "L'IA a vite produit un résultat propre. C'est un refus humain qui a donné la bonne direction."
-      },
-      {
-        "type": "resultat",
-        "titre": "Un monde qui grandit avec les projets",
-        "texte": "Chaque nouveau projet fait naître une montagne. Plus il compte d'étapes, plus elle est haute."
-      }
-    ]
-  },
-  {
     "id": "investment-dashboard",
     "nom": "Tableau de bord",
     "resume": "Suivre l'économie mondiale avec des données publiques, relevées et vérifiées automatiquement.",
-    "territoires": [
-      "numerique",
-      "economie"
+    "date": "Décembre 2026",
+    "familles": [
+      "donnees",
+      "automatisation",
+      "macroeconomie"
     ],
     "lien": "https://rekocorp.github.io/investment-dashboard/",
-    "partHumaine": "La direction, les priorités, les audits demandés et les choix de ce qu'il faut retirer.",
-    "partIa": "Le code, les relevés et les contrôles automatiques.",
     "etapes": [
       {
         "type": "probleme",
@@ -99,6 +50,65 @@
         "type": "resultat",
         "titre": "Quatre relevés par jour, en ligne",
         "texte": "Le tableau se met à jour seul et signale lui-même les données à vérifier ou retirées."
+      }
+    ]
+  },
+  {
+    "id": "portfolio",
+    "nom": "Ce portfolio",
+    "resume": "Une carte de tous les domaines, où les projets se répondent.",
+    "date": "Décembre 2026",
+    "familles": [
+      "logiciel",
+      "ia"
+    ],
+    "lien": "https://github.com/RekoCorp/portfolio",
+    "vientDe": [
+      {
+        "projet": "investment-dashboard",
+        "apport": "La même leçon a resservi : tester avec du contenu réel, pas seulement avec une page vide."
+      }
+    ],
+    "etapes": [
+      {
+        "type": "probleme",
+        "titre": "Un portfolio classique ne parle pas",
+        "texte": "Une page qui défile aligne des titres et des diplômes. Elle ne montre ni les obstacles, ni ce qu'on en a tiré."
+      },
+      {
+        "type": "decision",
+        "titre": "Ne rien inventer",
+        "texte": "Aucun faux client, aucun faux chiffre. Un domaine sans projet reste visible, mais il ne prétend rien."
+      },
+      {
+        "type": "erreur",
+        "titre": "Le site répondait « 404 »",
+        "texte": "Le code était dans le dépôt, mais rien ne le publiait. Un fichier de publication automatique a réglé le problème."
+      },
+      {
+        "type": "erreur",
+        "titre": "Une adresse trop longue cassait l'affichage",
+        "texte": "La page vide semblait parfaite sur téléphone. Remplie, elle débordait de l'écran. Le défaut est apparu en testant avec de longs textes."
+      },
+      {
+        "type": "decision",
+        "titre": "Tout recommencer",
+        "texte": "La première version était soignée, mais classique et peu parlante. Elle a été remplacée par cette carte."
+      },
+      {
+        "type": "apprentissage",
+        "titre": "Diriger l'IA, c'est aussi refuser",
+        "texte": "L'IA a vite produit un résultat propre. C'est un refus humain qui a donné la bonne direction."
+      },
+      {
+        "type": "decision",
+        "titre": "Montrer tous les domaines",
+        "texte": "La première carte ne montrait que quelques domaines choisis. Tous y figurent maintenant, avec la technologie au centre."
+      },
+      {
+        "type": "resultat",
+        "titre": "Une carte qui se découpe en zoomant",
+        "texte": "Des continents, puis des familles, puis des domaines. Chaque nouveau projet y ajoute sa montagne et ses liens."
       }
     ]
   }

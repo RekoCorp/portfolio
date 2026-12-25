@@ -9,7 +9,7 @@
 
 const DEMI_OUVERTURE = Math.tan((20 * Math.PI) / 180);
 const DUREE_DU_VOL = 1400; // En millisecondes.
-const DISTANCE_MINIMALE = 0.7;
+const DISTANCE_MINIMALE = 0.9; // Plus près, le relief paraîtrait anguleux.
 
 export function creerCamera(scene, limites, quandElleBouge) {
   // decalageX et decalageY : le milieu de la zone libre, entre -1 et 1.
@@ -26,8 +26,11 @@ export function creerCamera(scene, limites, quandElleBouge) {
     return Math.max(demiLargeur / (uneUnite * largeurLibre), demiHauteur / (uneUnite * hauteurLibre));
   }
 
+  // Grossissement : combien de pixels occupe une unité du monde.
+  const pixelsParUnite = () => scene.clientHeight / (2 * DEMI_OUVERTURE * etat.distance);
+
   function lireVue() {
-    const eloignement = Math.min(Math.max((etat.distance / distanceDuMonde() - 0.25) / 0.65, 0), 1);
+    const eloignement = Math.min(Math.max((etat.distance / distanceDuMonde() - 0.12) / 0.4, 0), 1);
     const angle = ((40 + 32 * eloignement) * Math.PI) / 180;
     const sinus = Math.sin(angle);
     const cosinus = Math.cos(angle);
@@ -124,7 +127,7 @@ export function creerCamera(scene, limites, quandElleBouge) {
   }
 
   return {
-    etat, arreterVol, deplacer, distanceDuMonde, distancePour, glisser, lireVue, projeter, volerVers, zoomer,
+    etat, arreterVol, deplacer, distanceDuMonde, distancePour, glisser, lireVue, pixelsParUnite, projeter, volerVers, zoomer,
   };
 }
 

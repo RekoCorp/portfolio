@@ -1,13 +1,13 @@
 /*
   RÔLE    : dessiner le relief avec la carte graphique (WebGL2).
-  REÇOIT  : la zone de dessin, la fonction d'altitude, les territoires.
+  REÇOIT  : la zone de dessin, la fonction d'altitude, le monde placé.
   PRODUIT : une fonction dessiner(camera), ou null si l'appareil ne sait pas faire.
 
   Le relief est un grand filet de points. Le premier programme place chaque
   point à l'écran, le second choisit la couleur de chaque pixel.
 */
 
-const POINTS_PAR_COTE = 380; // Plus : relief plus fin, mais ouverture plus lente.
+const POINTS_PAR_COTE = 480; // Plus : relief plus fin, mais ouverture plus lente.
 
 const PLACER_LES_POINTS = `#version 300 es
 in vec3 position;   // est-ouest, altitude, nord-sud
@@ -30,7 +30,7 @@ void main() {
   float profondeur = -ecart.y * inclinaison.x - ecart.z * inclinaison.y;
   float montee = ecart.y * inclinaison.y - ecart.z * inclinaison.x;
   float pres = 0.05;
-  float loin = 30.0;
+  float loin = 90.0;
   gl_Position = vec4(
     ecart.x / ouverture.x + centre.x * profondeur,
     montee / ouverture.y + centre.y * profondeur,
@@ -82,8 +82,8 @@ void main() {
   couleur.rgb = mix(couleur.rgb, vec3(0.09, 0.19, 0.25), 0.8 * cote);
 }`;
 
-export function creerDessinateur(zoneDeDessin, altitude, territoires) {
-  const filet = construireFilet(altitude, territoires);
+export function creerDessinateur(zoneDeDessin, altitude, monde) {
+  const filet = construireFilet(altitude, monde);
   let preparation = preparer(zoneDeDessin, filet);
   if (!preparation) {
     return null;
@@ -154,40 +154,65 @@ function compiler(gl, sorte, texte) {
   return partie;
 }
 
-function construireFilet(altitude, territoires) {
+function construireFilet(altitude, { familles, projets, limites }) {
   const cote = POINTS_PAR_COTE;
-  const demiMondeX = Math.max(...territoires.map((lieu) => Math.abs(lieu.x))) + 1.1;
-  const demiMondeZ = Math.max(...territoires.map((lieu) => Math.abs(lieu.z))) + 1.1;
-  const pasX = (2 * demiMondeX) / (cote - 1);
-  const pasZ = (2 * demiMondeZ) / (cote - 1);
-  const teintes = territoires.map(calculerTeinte);
+  const abscisses = repartirLignes(limites.demiLargeur + 0.6, projets.map((projet) => projet.x));
+  const ordonnees = repartirLignes(limites.demiHauteur + 0.6, projets.map((projet) => projet.z));
 
   const altitudes = new Float32Array(cote * cote);
   for (let ligne = 0; ligne < cote; ligne += 1) {
     for (let colonne = 0; colonne < cote; colonne += 1) {
-      altitudes[ligne * cote + colonne] = altitude(colonne * pasX - demiMondeX, ligne * pasZ - demiMondeZ);
+      altitudes[ligne * cote + colonne] = altitude(abscisses[colonne], ordonnees[ligne]);
     }
   }
 
+  const teintes = familles.map(calculerTeinte);
   const points = new Float32Array(cote * cote * 8);
   for (let ligne = 0; ligne < cote; ligne += 1) {
+    const nord = Math.max(ligne - 1, 0);
+    const sud = Math.min(ligne + 1, cote - 1);
     for (let colonne = 0; colonne < cote; colonne += 1) {
+      const ouest = Math.max(colonne - 1, 0);
+      const est = Math.min(colonne + 1, cote - 1);
       const rang = ligne * cote + colonne;
-      const x = colonne * pasX - demiMondeX;
-      const z = ligne * pasZ - demiMondeZ;
-      const ouest = altitudes[ligne * cote + Math.max(colonne - 1, 0)];
-      const est = altitudes[ligne * cote + Math.min(colonne + 1, cote - 1)];
-      const nord = altitudes[Math.max(ligne - 1, 0) * cote + colonne];
-      const sud = altitudes[Math.min(ligne + 1, cote - 1) * cote + colonne];
-      points.set(
-        [x, altitudes[rang], z, (est - ouest) / (2 * pasX), (sud - nord) / (2 * pasZ),
-          ...melangerTeintes(x, z, territoires, teintes)],
-        rang * 8,
-      );
+      const depart = rang * 8;
+      points[depart] = abscisses[colonne];
+      points[depart + 1] = altitudes[rang];
+      points[depart + 2] = ordonnees[ligne];
+      points[depart + 3] = (altitudes[ligne * cote + est] - altitudes[ligne * cote + ouest])
+        / (abscisses[est] - abscisses[ouest]);
+      points[depart + 4] = (altitudes[sud * cote + colonne] - altitudes[nord * cote + colonne])
+        / (ordonnees[sud] - ordonnees[nord]);
+      ecrireTeinte(points, depart + 5, abscisses[colonne], ordonnees[ligne], familles, teintes);
     }
   }
 
   return { points, indices: relierEnTriangles(cote) };
+}
+
+// Le monde est grand : on serre les lignes près des projets, là où l'on zoome,
+// et on les espace ailleurs. Le relief est fin sans alourdir la page.
+function repartirLignes(demiTaille, centres) {
+  const echantillons = 2000;
+  const cumul = new Float32Array(echantillons + 1);
+  for (let rang = 1; rang <= echantillons; rang += 1) {
+    const position = ((rang - 0.5) / echantillons) * 2 * demiTaille - demiTaille;
+    const densite = centres.reduce(
+      (somme, centre) => somme + 5 * Math.exp(-(((position - centre) / 0.32) ** 2)), 1);
+    cumul[rang] = cumul[rang - 1] + densite;
+  }
+
+  const lignes = new Float32Array(POINTS_PAR_COTE);
+  let rang = 0;
+  for (let numero = 0; numero < POINTS_PAR_COTE; numero += 1) {
+    const objectif = (numero / (POINTS_PAR_COTE - 1)) * cumul[echantillons];
+    while (rang < echantillons - 1 && cumul[rang + 1] < objectif) {
+      rang += 1;
+    }
+    const avance = (objectif - cumul[rang]) / (cumul[rang + 1] - cumul[rang]);
+    lignes[numero] = ((rang + avance) / echantillons) * 2 * demiTaille - demiTaille;
+  }
+  return lignes;
 }
 
 // Chaque carré du filet devient deux triangles.
@@ -204,27 +229,36 @@ function relierEnTriangles(cote) {
   return indices;
 }
 
-// Un territoire sans projet reste pâle : il attend d'être exploré.
-function calculerTeinte(territoire) {
-  const paleur = territoire.nombreProjets > 0 ? 0 : 0.5;
+// Toutes les familles d'un continent partagent sa couleur, un peu plus claire ou
+// plus foncée : on voit le découpage sans perdre l'ensemble.
+function calculerTeinte(famille) {
+  const nuance = [0, 0.12, -0.1, 0.2, -0.04][famille.rang % 5];
   return [1, 3, 5].map((debut) => {
-    const intensite = Number.parseInt(territoire.couleur.slice(debut, debut + 2), 16) / 255;
-    return intensite + (0.94 - intensite) * paleur;
+    const intensite = Number.parseInt(famille.couleur.slice(debut, debut + 2), 16) / 255;
+    return nuance > 0 ? intensite + (1 - intensite) * nuance : intensite * (1 + nuance);
   });
 }
 
-function melangerTeintes(x, z, territoires, teintes) {
-  const resultat = [0, 0, 0];
+function ecrireTeinte(points, depart, x, z, familles, teintes) {
+  let rouge = 0;
+  let vert = 0;
+  let bleu = 0;
   let total = 0;
-  territoires.forEach((territoire, rang) => {
-    // Une forte puissance donne des frontières nettes, sans marche d'escalier.
-    const influence = 1 / (0.02 + Math.hypot(x - territoire.x, z - territoire.z)) ** 9;
+  for (let rang = 0; rang < familles.length; rang += 1) {
+    const ecartX = x - familles[rang].x;
+    const ecartZ = z - familles[rang].z;
+    // Puissance élevée : la famille la plus proche l'emporte, avec un bord doux.
+    const proximite = 1 / (ecartX * ecartX + ecartZ * ecartZ + 0.002);
+    const carre = proximite * proximite;
+    const influence = carre * carre * carre;
+    rouge += teintes[rang][0] * influence;
+    vert += teintes[rang][1] * influence;
+    bleu += teintes[rang][2] * influence;
     total += influence;
-    resultat.forEach((_, canal) => {
-      resultat[canal] += teintes[rang][canal] * influence;
-    });
-  });
-  return resultat.map((somme) => somme / total);
+  }
+  points[depart] = rouge / total;
+  points[depart + 1] = vert / total;
+  points[depart + 2] = bleu / total;
 }
 
 function ajusterResolution(zoneDeDessin, gl) {

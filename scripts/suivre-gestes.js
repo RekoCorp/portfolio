@@ -1,6 +1,7 @@
 /*
   RÔLE    : traduire les gestes en mouvements de caméra.
-  REÇOIT  : la scène, la caméra, et quoi faire quand un geste se termine.
+  REÇOIT  : la scène, la caméra, et quoi faire quand un geste se termine :
+            cette fonction reçoit le point zoomé, ou rien après un déplacement.
   PRODUIT : glisser pour se déplacer, pincer ou tourner la molette pour zoomer.
 */
 
@@ -9,6 +10,7 @@ const SEUIL_DE_GLISSEMENT = 7; // En pixels. En dessous, c'est un toucher, pas u
 export function suivreGestes(scene, camera, quandLeGesteFinit) {
   const doigts = new Map();
   let glissementCommence = false;
+  let pointZoome = null;
 
   // Les repères sont des liens : sans cela, le navigateur croit qu'on veut
   // déplacer le lien lui-même et interrompt le glissement.
@@ -20,6 +22,9 @@ export function suivreGestes(scene, camera, quandLeGesteFinit) {
       return;
     }
     camera.arreterVol();
+    if (doigts.size === 0) {
+      pointZoome = null;
+    }
     doigts.set(evenement.pointerId, { x: evenement.clientX, y: evenement.clientY });
     glissementCommence = doigts.size > 1;
     if (glissementCommence) {
@@ -51,6 +56,7 @@ export function suivreGestes(scene, camera, quandLeGesteFinit) {
     const avant = mesurerPincement(doigts);
     doigts.set(evenement.pointerId, nouveau);
     const apres = mesurerPincement(doigts);
+    pointZoome = apres;
     camera.zoomer(avant.ecart / Math.max(apres.ecart, 1), apres.x, apres.y);
     camera.glisser(avant.x, avant.y, apres.x, apres.y);
   });
@@ -70,7 +76,7 @@ export function suivreGestes(scene, camera, quandLeGesteFinit) {
     }
     scene.classList.remove("est-tiree");
     if (glissementCommence) {
-      quandLeGesteFinit();
+      quandLeGesteFinit(pointZoome);
     }
   };
   scene.addEventListener("pointerup", lever);
@@ -86,7 +92,7 @@ export function suivreGestes(scene, camera, quandLeGesteFinit) {
     camera.zoomer(Math.exp(mouvement * vitesse), evenement.clientX, evenement.clientY);
     // La molette n'annonce pas sa fin : on attend un court silence.
     clearTimeout(attenteMolette);
-    attenteMolette = setTimeout(quandLeGesteFinit, 180);
+    attenteMolette = setTimeout(quandLeGesteFinit, 180, { x: evenement.clientX, y: evenement.clientY });
   }, { passive: false });
 }
 

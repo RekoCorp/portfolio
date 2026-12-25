@@ -2,8 +2,9 @@
 
 **Site en ligne : <https://rekocorp.github.io/portfolio/>**
 
-Un monde à explorer. Chaque domaine est un territoire, chaque projet une
-montagne. On zoome, on ouvre un projet, puis on gravit ses étapes : le problème,
+Une grande carte de tous les domaines, avec la technologie au centre. Plus on
+zoome, plus elle se découpe : continents, familles, domaines. Chaque projet est
+une montagne. On l'ouvre, et ses points essentiels apparaissent : le problème,
 les erreurs, les décisions et ce qui a été appris.
 
 HTML, CSS, JavaScript et WebGL natifs : rien à installer, rien à compiler.
@@ -32,7 +33,7 @@ le chargement des scripts et des contenus.
 | Je veux changer... | J'ouvre... |
 |---|---|
 | Un projet ou ses étapes | `contenu/projets.json` |
-| Un domaine, sa couleur | `contenu/territoires.json` |
+| Un domaine, une famille, une couleur | `contenu/domaines.json` |
 | Le nom, la phrase d'accueil, le contact | `index.html` |
 | Une couleur de l'interface | `styles/variables.css` |
 | La forme du monde | `scripts/calculer-relief.js` |
@@ -50,6 +51,6 @@ Essayez donc vos changements sur votre ordinateur avant.
 
 ## Deux règles
 
-1. **Vérité.** Rien d'inventé. Un domaine sans projet reste « à explorer ».
+1. **Vérité.** Rien d'inventé. Un domaine sans projet le dit clairement.
 2. **Vie privée.** Ce dépôt est public, historique compris. N'y mettez aucun
    mot de passe, aucune donnée privée, aucun plan ou détail d'un employeur.

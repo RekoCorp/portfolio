@@ -1,7 +1,9 @@
 /*
   RÔLE    : raconter le lieu ouvert dans le panneau de lecture.
-  REÇOIT  : un territoire, un projet ou une étape. null ferme le panneau.
+  REÇOIT  : un continent, une famille, un projet ou une étape.
   PRODUIT : le contenu du panneau et la place qu'il occupe à l'écran.
+
+  Le panneau reste court : l'essentiel, rien de plus.
 */
 
 import { creerElement, estUneAdresseWeb, nomsDesTypes } from "./creer-element.js";
@@ -12,21 +14,24 @@ export function fermerPanneau() {
   panneau.hidden = true;
 }
 
-export function raconterTerritoire(territoire, projets) {
-  const siens = projets.filter((projet) => projet.territoires.includes(territoire.id));
-  remplir({}, creerHaut(creerElement("h2", {}, territoire.nom), "#/"),
-    creerElement("p", {}, territoire.description),
-    siens.length === 0
-      ? creerElement("p", {}, "Aucun projet ici pour l'instant.")
-      : creerElement("div", { class: "panneau-actions" }, ...siens.map((projet) =>
+export function raconterContinent(continent) {
+  remplir({}, creerHaut(creerElement("h2", {}, continent.nom), "#/"),
+    creerElement("div", { class: "panneau-actions" }, ...continent.familles.map((famille) =>
+      creerElement("a", { class: "bouton", href: `#/famille/${famille.id}` }, famille.nom))));
+}
+
+export function raconterFamille(famille, continent) {
+  remplir({}, creerHaut(creerElement("h2", {}, famille.nom), `#/continent/${continent.id}`),
+    creerElement("p", {}, enPhrase(famille.domaines)),
+    famille.projets.length === 0
+      ? creerElement("p", { class: "discret" }, "Aucun projet ici pour l'instant.")
+      : creerElement("div", { class: "panneau-actions" }, ...famille.projets.map((projet) =>
         creerElement("a", { class: "bouton bouton-principal", href: `#/projet/${projet.id}` }, projet.nom))));
 }
 
-export function raconterProjet(projet) {
-  const actions = creerElement("div", { class: "panneau-actions" });
-  if (projet.etapes.length > 0) {
-    actions.append(creerElement("a", { class: "bouton bouton-principal", href: `#/projet/${projet.id}/1` }, "Commencer l'ascension"));
-  }
+export function raconterProjet(projet, tousLesProjets) {
+  const actions = creerElement("div", { class: "panneau-actions" },
+    creerElement("a", { class: "bouton bouton-principal", href: `#/projet/${projet.id}/1` }, "Suivre le sentier"));
   if (estUneAdresseWeb(projet.lien)) {
     actions.append(creerElement("a", { class: "bouton", href: projet.lien }, "Voir le projet"));
   }
@@ -37,17 +42,29 @@ export function raconterProjet(projet) {
         creerElement("span", { class: "etape-numero", "aria-hidden": "true" }, String(rang + 1)),
         etape.titre))));
 
-  const parts = creerElement("dl", { class: "parts" });
-  for (const [titre, texte] of [["Part humaine", projet.partHumaine], ["Part de l'IA", projet.partIa]]) {
-    if (texte) {
-      parts.append(creerElement("div", {}, creerElement("dt", {}, titre), creerElement("dd", {}, texte)));
-    }
-  }
-
+  const familles = enPhrase(projet.familles.map((famille) => famille.nom));
   remplir({}, creerHaut(creerElement("h2", {}, projet.nom), "#/"),
     creerElement("p", {}, projet.resume),
-    creerElement("p", {}, `Au croisement de : ${projet.domaines.map((domaine) => domaine.nom).join(", ")}.`),
-    actions, sommaire, parts);
+    creerElement("p", { class: "discret" }, projet.date ? `${projet.date}. ${familles}` : familles),
+    actions, sommaire, ...raconterEvolution(projet, tousLesProjets));
+}
+
+// D'où vient ce projet, et ce qu'il a fait naître.
+function raconterEvolution(projet, tousLesProjets) {
+  const phrases = [];
+  const versProjet = (id) => {
+    const cible = tousLesProjets.find((autre) => autre.id === id);
+    return creerElement("a", { href: `#/projet/${id}` }, cible.nom);
+  };
+  for (const { projet: id, apport } of projet.vientDe ?? []) {
+    phrases.push(creerElement("p", {}, "Vient de ", versProjet(id), `. ${apport ?? ""}`));
+  }
+  for (const suite of tousLesProjets) {
+    if (suite.vientDe?.some((origine) => origine.projet === projet.id)) {
+      phrases.push(creerElement("p", {}, "A mené à ", versProjet(suite.id), "."));
+    }
+  }
+  return phrases;
 }
 
 // numero : 1 pour la première étape.
@@ -64,15 +81,13 @@ export function raconterEtape(projet, numero) {
     : creerElement("a", { class: "bouton bouton-principal", href: "#/" }, "Revoir le monde"));
 
   const titre = creerElement("div", {},
-    creerElement("p", { class: "etape-type" },
-      `${nomsDesTypes[etape.type] ?? "Étape"}, ${numero} sur ${projet.etapes.length}`),
+    creerElement("p", { class: "etape-type" }, `${nomsDesTypes[etape.type]}, ${numero} sur ${projet.etapes.length}`),
     creerElement("h2", {}, etape.titre));
 
   remplir({ "data-type": etape.type }, creerHaut(titre, `#/projet/${projet.id}`),
     creerElement("p", {}, etape.texte), actions);
 }
 
-// offsetWidth et offsetHeight comptent aussi la marge jusqu'au bord de l'écran.
 export function mesurerPanneau() {
   if (panneau.hidden) {
     return { largeur: 0, hauteur: 0 };
@@ -81,6 +96,12 @@ export function mesurerPanneau() {
   return surLeCote
     ? { largeur: innerWidth - panneau.offsetLeft, hauteur: 0 }
     : { largeur: 0, hauteur: panneau.offsetHeight };
+}
+
+// ["web", "tests"] devient "Web, tests."
+export function enPhrase(liste) {
+  const texte = liste.join(", ");
+  return `${texte.charAt(0).toUpperCase()}${texte.slice(1)}.`;
 }
 
 function creerHaut(titre, adresseDeRetour) {

@@ -1,16 +1,18 @@
 /*
-  RÔLE    : écrire tous les projets en texte simple.
-  REÇOIT  : la liste des projets placés.
+  RÔLE    : écrire tous les projets et tous les domaines en texte simple.
+  REÇOIT  : le monde placé.
   PRODUIT : la fenêtre "Tout lire", utile au clavier, à un lecteur d'écran, ou
             quand l'appareil ne sait pas dessiner la carte.
 */
 
+import { enPhrase } from "./afficher-panneau.js";
 import { creerElement, estUneAdresseWeb, nomsDesTypes } from "./creer-element.js";
 
 const fenetre = document.querySelector("#liste");
 
-export function preparerListe(projets) {
-  document.querySelector("#contenu-liste").replaceChildren(...projets.map(ecrireProjet));
+export function preparerListe(monde) {
+  document.querySelector("#liste-projets").replaceChildren(...monde.projets.map(ecrireProjet));
+  document.querySelector("#liste-domaines").replaceChildren(...monde.continents.map(ecrireContinent));
   document.querySelector("#ouvrir-liste").addEventListener("click", ouvrirListe);
 }
 
@@ -22,13 +24,20 @@ function ecrireProjet(projet) {
   const article = creerElement("article", {},
     creerElement("h3", {}, projet.nom),
     creerElement("p", {}, projet.resume),
-    creerElement("p", {}, `Domaines : ${projet.domaines.map((domaine) => domaine.nom).join(", ")}.`),
+    creerElement("p", {}, enPhrase(projet.familles.map((famille) => famille.nom))),
     creerElement("ol", {}, ...projet.etapes.map((etape) =>
       creerElement("li", {},
-        creerElement("strong", {}, `${nomsDesTypes[etape.type] ?? "Étape"} : ${etape.titre}`),
+        creerElement("strong", {}, `${nomsDesTypes[etape.type]} : ${etape.titre}`),
         creerElement("br"), etape.texte))));
   if (estUneAdresseWeb(projet.lien)) {
     article.append(creerElement("p", {}, creerElement("a", { href: projet.lien }, "Voir le projet")));
   }
   return article;
+}
+
+function ecrireContinent(continent) {
+  return creerElement("details", {},
+    creerElement("summary", {}, continent.nom),
+    creerElement("ul", {}, ...continent.familles.map((famille) =>
+      creerElement("li", {}, creerElement("strong", {}, famille.nom), ` : ${famille.domaines.join(", ")}`))));
 }

@@ -1,18 +1,23 @@
 /*
   RÔLE    : poser les noms, les étapes et les tracés sur le relief.
   REÇOIT  : le monde placé, l'altitude et la caméra.
-  PRODUIT : des liens cliquables qui suivent le relief à chaque image.
+  PRODUIT : des repères qui suivent le relief à chaque image.
+
+  Plus on zoome, plus la carte se découpe :
+    "continents" de loin, "familles" ensuite, "domaines" de près.
 */
 
 import { creerElement, nomsDesTypes } from "./creer-element.js";
+import { TAILLE_DES_PROJETS } from "./placer-monde.js";
 
 const POINTS_ENTRE_ETAPES = 10;
+// Grossissement, en pixels par unité, à partir duquel les noms ont assez de place.
+const SEUIL_DES_FAMILLES = 125;
+const SEUIL_DES_DOMAINES = 500;
 
 export function creerReperes(monde, altitude, camera) {
   const couche = document.querySelector("#reperes");
   const coucheDesTraces = document.querySelector("#traces");
-  const listeDesReperes = [];
-  const listeDesTraces = [];
   let reperesDuSentier = [];
   let tracesDuSentier = [];
 
@@ -29,26 +34,39 @@ export function creerReperes(monde, altitude, camera) {
     return { element, points };
   };
 
-  for (const projet of monde.projets) {
-    for (const domaine of projet.domaines) {
-      listeDesTraces.push(tracer("trace-lien", suivreRelief(projet, { x: domaine.x, z: domaine.z }, altitude, 24)));
-    }
-  }
-  for (const territoire of monde.territoires) {
-    const compte = territoire.nombreProjets;
-    const texte = compte === 0 ? "à explorer" : `${compte} projet${compte > 1 ? "s" : ""}`;
-    listeDesReperes.push(poser(
-      creerElement("a", { class: "repere repere-territoire", href: `#/territoire/${territoire.id}` },
-        territoire.nom, creerElement("small", {}, texte)),
-      territoire.nomX, territoire.nomZ,
-    ));
-  }
-  for (const projet of monde.projets) {
-    listeDesReperes.push(poser(
-      creerElement("a", { class: "repere repere-projet", href: `#/projet/${projet.id}` }, projet.nom),
-      projet.x, projet.z, "pied",
-    ));
-  }
+  const reperesParDetail = {
+    continents: monde.continents.map((continent) => poser(
+      creerElement("a", { class: "repere nom-lieu nom-continent", href: `#/continent/${continent.id}` }, continent.nom),
+      continent.x, continent.z)),
+    familles: monde.familles.map((famille) => poser(
+      creerElement("a", { class: "repere nom-lieu nom-famille", href: `#/famille/${famille.id}` }, famille.nom),
+      famille.nomX, famille.nomZ)),
+    domaines: monde.familles.flatMap((famille) => famille.domaines.map((domaine, rang) => {
+      // Les domaines entourent le nom de leur famille.
+      const angle = ((rang + 0.5) / famille.domaines.length) * 2 * Math.PI - Math.PI / 2;
+      return poser(creerElement("span", { class: "repere nom-lieu nom-domaine" }, domaine),
+        famille.nomX + 0.2 * Math.cos(angle), famille.nomZ + 0.17 * Math.sin(angle));
+    })),
+  };
+  const reperesDesProjets = monde.projets.map((projet) => poser(
+    creerElement("a", { class: "repere repere-projet", href: `#/projet/${projet.id}` }, projet.nom),
+    projet.x, projet.z, "pied"));
+
+  const [centre, ...autresContinents] = monde.continents;
+  const tracesDuMonde = [
+    // La technologie est reliée à tout le reste.
+    ...autresContinents.map((continent) => tracer("trace-artere", suivreRelief(centre, continent, altitude, 24))),
+    // Un projet est relié à toutes les familles qu'il croise.
+    ...monde.projets.flatMap((projet) => projet.familles.slice(1).map((famille) =>
+      tracer("trace-lien", suivreRelief(projet, famille, altitude, 24)))),
+    // Une route va du projet d'origine à celui qu'il a fait naître.
+    ...monde.projets.flatMap((projet) => (projet.vientDe ?? []).map(({ projet: id }) => {
+      const origine = monde.projets.find((autre) => autre.id === id);
+      const route = tracer("trace-route", suivreRelief(origine, projet, altitude, 24, 0.18));
+      route.element.setAttribute("marker-end", "url(#fleche)");
+      return route;
+    })),
+  ];
 
   // Remplace le sentier affiché. "null" le retire.
   function ouvrirSentier(projet) {
@@ -68,17 +86,19 @@ export function creerReperes(monde, altitude, camera) {
     ];
     tracesDuSentier[1].pointsComplets = pointsDuSentier;
 
-    reperesDuSentier = projet.etapes.map((etape, rang) => poser(
-      creerElement("a", {
+    reperesDuSentier = projet.etapes.map((etape, rang) => {
+      const element = creerElement("a", {
         class: `repere repere-etape ${lieux[rang].aGauche ? "est-a-gauche" : ""}`,
         href: `#/projet/${projet.id}/${rang + 1}`,
         "data-type": etape.type,
-        "aria-label": `Étape ${rang + 1}, ${nomsDesTypes[etape.type] ?? ""} : ${etape.titre}`,
+        "aria-label": `Étape ${rang + 1}, ${nomsDesTypes[etape.type]} : ${etape.titre}`,
       },
       creerElement("span", { class: "etape-numero" }, String(rang + 1)),
-      creerElement("span", { class: "etape-titre" }, etape.titre)),
-      lieux[rang].x, lieux[rang].z,
-    ));
+      creerElement("span", { class: "etape-titre" }, etape.titre));
+      // Les points arrivent l'un après l'autre, quand la caméra se pose.
+      element.style.setProperty("--retard", `${0.7 + rang * 0.13}s`);
+      return poser(element, lieux[rang].x, lieux[rang].z);
+    });
   }
 
   // numero : 1 pour la première étape, 0 pour aucune.
@@ -92,15 +112,46 @@ export function creerReperes(monde, altitude, camera) {
     }
   }
 
-  function placer() {
-    for (const { element, x, y, z, ancrage } of [...listeDesReperes, ...reperesDuSentier]) {
-      const [pixelX, pixelY] = camera.projeter(x, y, z);
-      const recul = ancrage === "pied" ? "calc(-100% - 18px)" : "-50%";
-      element.style.transform = `translate(${pixelX}px, ${pixelY}px) translate(-50%, ${recul})`;
+  function choisirDetail() {
+    const grossissement = camera.pixelsParUnite();
+    // Sur un très grand écran, la vue du monde entier garde ses continents.
+    const estVueDuMonde = camera.etat.distance > camera.distanceDuMonde() * 0.9;
+    if (estVueDuMonde || grossissement < SEUIL_DES_FAMILLES) {
+      return "continents";
     }
-    for (const { element, points } of [...listeDesTraces, ...tracesDuSentier]) {
+    return grossissement < SEUIL_DES_DOMAINES ? "familles" : "domaines";
+  }
+
+  function placer() {
+    const detail = choisirDetail();
+    document.body.dataset.detail = detail;
+
+    // Seuls les noms affichés sont déplacés : il y en a plus de cinq cents.
+    const visibles = document.body.dataset.niveau === "projet"
+      ? reperesDuSentier
+      : [
+        ...reperesParDetail[detail],
+        ...(detail === "domaines" ? reperesParDetail.familles : []),
+        ...reperesDesProjets,
+      ];
+    visibles.forEach(placerRepere);
+
+    const traces = document.body.dataset.niveau === "projet" ? tracesDuSentier : tracesDuMonde;
+    for (const { element, points } of traces) {
       element.setAttribute("points", points.map((point) =>
         camera.projeter(...point).map((pixel) => pixel.toFixed(1)).join(",")).join(" "));
+    }
+  }
+
+  function placerRepere({ element, x, y, z, ancrage }) {
+    const [pixelX, pixelY] = camera.projeter(x, y, z);
+    const marge = 120;
+    const estHorsEcran = pixelX < -marge || pixelY < -marge
+      || pixelX > innerWidth + marge || pixelY > innerHeight + marge;
+    element.style.visibility = estHorsEcran ? "hidden" : "visible";
+    if (!estHorsEcran) {
+      const recul = ancrage === "pied" ? "calc(-100% - 18px)" : "-50%";
+      element.style.transform = `translate(${pixelX}px, ${pixelY}px) translate(-50%, ${recul})`;
     }
   }
 
@@ -113,20 +164,24 @@ export function placerEtapes(projet) {
   return projet.etapes.map((_, rang) => {
     const reste = 1 - rang / derniere;
     const aGauche = rang % 2 === 0;
-    const ecart = rang === derniere ? 0 : 0.07 + 0.13 * reste;
+    const ecart = (rang === derniere ? 0 : 0.07 + 0.13 * reste) * TAILLE_DES_PROJETS;
     return {
       aGauche,
       x: projet.x + (aGauche ? -ecart : ecart),
-      z: projet.z + 0.42 * reste,
+      z: projet.z + 0.42 * reste * TAILLE_DES_PROJETS,
     };
   });
 }
 
-function suivreRelief(debut, fin, altitude, nombre) {
+// courbure : écart au milieu du trajet, pour distinguer une route d'un simple lien.
+function suivreRelief(debut, fin, altitude, nombre, courbure = 0) {
+  const longueurX = fin.x - debut.x;
+  const longueurZ = fin.z - debut.z;
   return Array.from({ length: nombre + 1 }, (_, rang) => {
     const avance = rang / nombre;
-    const x = debut.x + (fin.x - debut.x) * avance;
-    const z = debut.z + (fin.z - debut.z) * avance;
+    const ecart = courbure * Math.sin(Math.PI * avance);
+    const x = debut.x + longueurX * avance - longueurZ * ecart;
+    const z = debut.z + longueurZ * avance + longueurX * ecart;
     return [x, Math.max(altitude(x, z), 0), z];
   });
 }

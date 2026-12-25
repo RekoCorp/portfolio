@@ -1,7 +1,8 @@
 /*
   RÔLE    : apparence de la carte : en-tête, repères, sentier, zoom.
   REÇOIT  : les classes posées par scripts/afficher-reperes.js, et l'attribut
-            data-niveau de <body> : "monde", "territoire" ou "projet".
+            data-niveau de <body> : "monde", "lieu" ou "projet" ; data-detail :
+            "continents", "familles" ou "domaines".
   PRODUIT : ce qui est visible à chaque niveau de zoom.
 */
 .scene,
@@ -72,7 +73,8 @@ h1 {
 }
 
 /* De près, la place revient au projet. */
-body:not([data-niveau="monde"]) h1 {
+body:not([data-niveau="monde"]) h1,
+body:not([data-detail="continents"]) h1 {
   display: none;
 }
 
@@ -92,26 +94,43 @@ body:not([data-niveau="monde"]) h1 {
   will-change: transform;
 }
 
-.repere-territoire {
+.nom-lieu {
   display: grid;
   place-items: center;
-  align-content: center;
   width: max-content;
-  max-width: 7.5rem;
-  min-height: var(--cible-tactile);
-  font-size: clamp(1rem, 0.9rem + 0.5vw, 1.35rem);
-  font-weight: 700;
-  font-stretch: 112%;
+  font-stretch: 108%;
   line-height: 1.1;
   text-align: center;
+  text-wrap: balance;
   /* Un halo clair, comme sur les cartes imprimées, pour lire sur le relief. */
   text-shadow: 0 0 4px rgb(255 253 248 / 0.95), 0 0 9px rgb(255 253 248 / 0.8);
 }
 
-.repere-territoire small {
+.nom-continent {
+  max-width: 7rem;
+  min-height: var(--cible-tactile);
+  font-size: clamp(0.88rem, 0.72rem + 0.6vw, 1.3rem);
+  font-weight: 750;
+}
+
+.nom-famille {
+  max-width: 6.8rem;
+  min-height: var(--cible-tactile);
+  font-size: clamp(0.8rem, 0.74rem + 0.22vw, 1rem);
+  font-weight: 700;
+}
+
+.nom-domaine {
+  max-width: 7rem;
   font-size: 0.85rem;
   font-weight: 550;
-  font-stretch: 100%;
+  pointer-events: none;
+}
+
+/* De près, la famille redevient le titre de ses domaines. */
+[data-detail="domaines"] .nom-famille {
+  max-width: 10rem;
+  font-size: 1.15rem;
 }
 
 .repere-projet {
@@ -173,13 +192,33 @@ body:not([data-niveau="monde"]) h1 {
 [data-type="apprentissage"] { --couleur-etape: var(--etape-apprentissage); }
 [data-type="resultat"] { --couleur-etape: var(--etape-resultat); }
 
-/* Chaque niveau montre seulement ce qui lui est utile. */
+/* Chaque niveau de zoom montre seulement ce qui lui est utile. */
+body:not([data-detail="continents"]) .nom-continent,
+body:not([data-detail="continents"]) .trace-artere,
+[data-detail="continents"] .nom-famille,
+body:not([data-detail="domaines"]) .nom-domaine,
 body:not([data-niveau="projet"]) .repere-etape,
-[data-niveau="projet"] .repere-territoire,
+body:not([data-niveau="projet"]) .trace-sentier,
+[data-niveau="projet"] .nom-lieu,
 [data-niveau="projet"] .repere-projet,
+[data-niveau="projet"] .trace-artere,
 [data-niveau="projet"] .trace-lien,
-body:not([data-niveau="projet"]) .trace-sentier {
+[data-niveau="projet"] .trace-route {
   display: none;
+}
+
+/* Les points du projet arrivent l'un après l'autre. */
+@media (prefers-reduced-motion: no-preference) {
+  .repere-etape {
+    animation: arriver 0.45s var(--retard, 0s) cubic-bezier(0.3, 1.5, 0.6, 1) backwards;
+  }
+}
+
+@keyframes arriver {
+  from {
+    opacity: 0;
+    scale: 0;
+  }
 }
 
 /* --- Tracés --- */
@@ -189,7 +228,24 @@ body:not([data-niveau="projet"]) .trace-sentier {
   stroke-linejoin: round;
 }
 
-/* Relie un projet à chacun des domaines qu'il croise. */
+/* La technologie irrigue tous les continents. */
+.trace-artere {
+  stroke: rgb(255 253 248 / 0.55);
+  stroke-width: 2;
+  stroke-dasharray: 1 7;
+}
+
+/* D'un projet à celui qu'il a fait naître. */
+.trace-route {
+  stroke: var(--couleur-sentier);
+  stroke-width: 4;
+}
+
+.fleche {
+  fill: var(--couleur-sentier);
+}
+
+/* Relie un projet aux autres familles qu'il croise. */
 .trace-lien {
   stroke: var(--couleur-papier);
   stroke-width: 3;
@@ -229,11 +285,26 @@ body:not([data-niveau="projet"]) .trace-sentier {
   gap: var(--espace-petit);
 }
 
-body:not([data-niveau="monde"]) .aide {
+body:not([data-niveau="monde"]) .aide,
+body:not([data-detail="continents"]) .aide {
   display: none;
 }
 
 @media (max-width: 47.99rem) {
+  /* De loin, de petites étiquettes : elles ne doivent pas cacher la carte. */
+  [data-detail="continents"] .repere-projet {
+    min-height: 28px;
+    padding-inline: 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  /* La zone à toucher reste large, même si l'étiquette est petite. */
+  [data-detail="continents"] .repere-projet::before {
+    content: "";
+    position: absolute;
+    inset: -4px -6px -12px;
+  }
+
   /* Sur téléphone, le panneau occupe le bas : les boutons montent à droite. */
   body:not([data-niveau="monde"]) .zoom {
     top: calc(4.75rem + env(safe-area-inset-top));
@@ -247,7 +318,7 @@ body:not([data-niveau="monde"]) .aide {
     padding-inline: var(--espace-large);
   }
 
-  .repere-territoire {
+  .nom-continent {
     max-width: 9.5rem;
   }
 

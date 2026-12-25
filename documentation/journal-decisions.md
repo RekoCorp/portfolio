@@ -84,6 +84,25 @@ ajoute une nouvelle qui la remplace.
   projets qui servent à d'autres personnes.
 - **À revoir si :** après quelques projets, un territoire reste toujours vide.
 
+## 13. Tous les domaines, la technologie au centre
+
+- **Raison :** ne pas se limiter d'avance. Un domaine vide n'est pas un défaut,
+  c'est un endroit où aller. La technologie est au centre car elle touche tout.
+- **Remplace :** les six territoires de la décision 12. La phrase d'accueil reste.
+- **Prix accepté :** aucune liste n'est complète, et les deux projets paraissent
+  petits dans un si grand monde.
+
+## 14. Un découpage qui dépend du zoom
+
+- **Raison :** près de cinq cents noms affichés ensemble seraient illisibles.
+- **Prix accepté :** les domaines les plus fins ne se voient que de près. Le
+  bouton « Tout lire » en donne la liste complète.
+
+## 15. Des projets reliés entre eux
+
+- **Raison :** montrer une évolution, pas une collection.
+- **Prix accepté :** le lien `vientDe` doit être vrai et expliqué par `apport`.
+
 ## Modèle
 
 ```

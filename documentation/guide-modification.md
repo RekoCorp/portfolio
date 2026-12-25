@@ -19,10 +19,10 @@ virgule **entre** les projets, jamais après le dernier.
   "id": "mon-projet",
   "nom": "Nom court",
   "resume": "Une phrase qui dit à quoi sert le projet.",
-  "territoires": ["numerique", "habitat"],
+  "date": "Janvier 2027",
+  "familles": ["infrastructure", "electricite"],
   "lien": "https://...",
-  "partHumaine": "Ce que j'ai décidé, vérifié ou fabriqué.",
-  "partIa": "Ce que l'IA a produit.",
+  "vientDe": [{ "projet": "portfolio", "apport": "Ce que j'en ai réutilisé." }],
   "etapes": [
     { "type": "probleme", "titre": "...", "texte": "..." },
     { "type": "erreur", "titre": "...", "texte": "..." },
@@ -34,8 +34,9 @@ virgule **entre** les projets, jamais après le dernier.
 
 - `id` : sans espace ni accent. Il apparaît dans l'adresse de la page.
 - `nom` : deux ou trois mots, car il s'affiche sur la montagne.
-- `territoires` : un ou plusieurs `id` de `territoires.json`.
-- `lien`, `partHumaine`, `partIa` : facultatifs.
+- `familles` : des `id` de `domaines.json`. La montagne se dresse dans la première.
+- `vientDe` : le projet qui a mené à celui-ci. Dessine la flèche rouge.
+- `date`, `lien`, `vientDe` : facultatifs.
 - `type` : `probleme`, `erreur`, `decision`, `apprentissage` ou `resultat`.
 - Entre cinq et neuf étapes : assez pour raconter, assez peu pour être lu.
 
@@ -45,10 +46,20 @@ Pour écrire un guillemet dans un texte, utilisez `« »` ou `\"`.
 
 Supprimez son bloc `{ ... }` et la virgule en trop.
 
-## Ajouter ou changer un territoire
+## Ajouter ou changer un domaine
 
-Dans `contenu/territoires.json`. La couleur s'écrit `#6f9fd8` : un `#` et six
-caractères. Deux territoires voisins dans le fichier sont voisins sur la carte.
+Dans `contenu/domaines.json`, une ligne correspond à une famille :
+
+```json
+{"id": "bois", "nom": "Bois", "domaines": ["menuiserie", "lutherie"]},
+```
+
+- Un nouveau domaine : ajoutez-le dans la liste `domaines` (quatre à six par
+  famille, sinon les noms se chevauchent).
+- Une nouvelle famille : copiez une ligne et donnez-lui un `id` unique.
+- Le **premier continent du fichier est au centre**. Les autres l'entourent, dans
+  l'ordre du fichier.
+- La couleur s'écrit `#6f9fd8` : un `#` et six caractères.
 
 ## Changer le nom, la phrase d'accueil ou le contact
 

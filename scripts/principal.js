@@ -5,41 +5,42 @@
 
   L'adresse décide de ce qui est ouvert :
     #/                      le monde
-    #/territoire/numerique  un territoire
+    #/continent/sciences    un continent
+    #/famille/ia            une famille de domaines
     #/projet/portfolio      un projet
     #/projet/portfolio/3    sa troisième étape
   Ainsi, le bouton "retour" du téléphone fonctionne et chaque lieu se partage.
 */
 
 import { ouvrirListe, preparerListe } from "./afficher-liste.js";
-import { fermerPanneau, mesurerPanneau, raconterEtape, raconterProjet, raconterTerritoire } from "./afficher-panneau.js";
+import { fermerPanneau, mesurerPanneau, raconterContinent, raconterEtape, raconterFamille, raconterProjet } from "./afficher-panneau.js";
 import { creerReperes, placerEtapes } from "./afficher-reperes.js";
 import { creerAltitude } from "./calculer-relief.js";
 import { creerCamera } from "./camera.js";
 import { chargerContenu } from "./charger-contenu.js";
 import { creerDessinateur } from "./dessiner-relief.js";
-import { placerMonde } from "./placer-monde.js";
+import { placerMonde, TAILLE_DES_PROJETS } from "./placer-monde.js";
 import { suivreGestes } from "./suivre-gestes.js";
-import { verifierContenu } from "./verifier-contenu.js";
+import { trouverProblemes } from "./verifier-contenu.js";
 
 const scene = document.querySelector("#scene");
 const zoneDeDessin = document.querySelector("#relief");
 
 async function demarrer() {
-  const [territoiresBruts, projetsBruts] = await Promise.all([
-    chargerContenu("territoires"), chargerContenu("projets"),
+  const [continents, projets] = await Promise.all([
+    chargerContenu("domaines"), chargerContenu("projets"),
   ]);
-  const { projets, problemes } = verifierContenu(territoiresBruts, projetsBruts);
+  const problemes = trouverProblemes(continents, projets);
   if (problemes.length > 0) {
     // On prévient et on s'arrête : une carte à moitié juste tromperait le visiteur.
     throw new Error(problemes.join(" "));
   }
 
-  const monde = placerMonde(territoiresBruts, projets, scene.clientHeight > scene.clientWidth);
-  preparerListe(monde.projets);
+  const monde = placerMonde(continents, projets, scene.clientHeight > scene.clientWidth);
+  preparerListe(monde);
 
   const altitude = creerAltitude(monde);
-  const dessiner = creerDessinateur(zoneDeDessin, altitude, monde.territoires);
+  const dessiner = creerDessinateur(zoneDeDessin, altitude, monde);
   if (!dessiner) {
     ouvrirListe();
     throw new Error("Cet appareil ne sait pas dessiner la carte. Le bouton « Tout lire » donne accès à tous les projets.");
@@ -48,11 +49,7 @@ async function demarrer() {
 }
 
 function explorer(monde, altitude, dessiner) {
-  const limites = {
-    demiLargeur: Math.max(...monde.territoires.map((lieu) => Math.abs(lieu.x))) + 0.48,
-    demiHauteur: Math.max(...monde.territoires.map((lieu) => Math.abs(lieu.z))) + 0.62,
-  };
-  const camera = creerCamera(scene, limites, demanderImage);
+  const camera = creerCamera(scene, monde.limites, demanderImage);
   const reperes = creerReperes(monde, altitude, camera);
   let projetOuvert = null;
   let distanceDuProjet = 0;
@@ -73,7 +70,8 @@ function explorer(monde, altitude, dessiner) {
   }
 
   function suivreAdresse({ enVolant = true } = {}) {
-    const { niveau, territoire, projet, numero } = lireAdresse(monde);
+    const lieu = lireAdresse(monde);
+    const { niveau, continent, famille, projet, numero } = lieu;
     document.body.dataset.niveau = niveau;
 
     if (projet !== projetOuvert) {
@@ -85,9 +83,11 @@ function explorer(monde, altitude, dessiner) {
     if (numero > 0) {
       raconterEtape(projet, numero);
     } else if (projet) {
-      raconterProjet(projet);
-    } else if (territoire) {
-      raconterTerritoire(territoire, monde.projets);
+      raconterProjet(projet, monde.projets);
+    } else if (famille) {
+      raconterFamille(famille, continent);
+    } else if (continent) {
+      raconterContinent(continent);
     } else {
       fermerPanneau();
     }
@@ -96,7 +96,7 @@ function explorer(monde, altitude, dessiner) {
     const destination = {
       decalageX: -panneau.largeur / scene.clientWidth,
       decalageY: panneau.hauteur / scene.clientHeight,
-      ...(garderLaVue ? {} : choisirVue({ territoire, projet, numero }, panneau)),
+      ...(garderLaVue ? {} : choisirVue(lieu, panneau)),
     };
     garderLaVue = false;
     if (enVolant) {
@@ -107,31 +107,36 @@ function explorer(monde, altitude, dessiner) {
     }
   }
 
-  function choisirVue({ territoire, projet, numero }, panneau) {
+  function choisirVue({ continent, famille, projet, numero }, panneau) {
+    const taille = TAILLE_DES_PROJETS;
     if (projet) {
-      distanceDuProjet = camera.distancePour(0.48, 0.66, panneau);
+      distanceDuProjet = camera.distancePour(0.48 * taille, 0.76 * taille, panneau);
     }
     if (numero > 0) {
-      const lieu = placerEtapes(projet)[numero - 1];
+      const etape = placerEtapes(projet)[numero - 1];
       // À mi-chemin vers le sommet : la montagne reste visible.
       return {
-        x: (lieu.x + projet.x) / 2,
-        z: (lieu.z + projet.z) / 2 - 0.12,
+        x: (etape.x + projet.x) / 2,
+        z: (etape.z + projet.z) / 2 - 0.12 * taille,
         distance: distanceDuProjet * 0.78,
       };
     }
     if (projet) {
-      return { x: projet.x, z: projet.z - 0.1, distance: distanceDuProjet };
+      return { x: projet.x, z: projet.z - 0.17 * taille, distance: distanceDuProjet };
     }
-    if (territoire) {
-      return { x: territoire.x, z: territoire.z, distance: camera.distancePour(0.62, 0.62, panneau) };
+    if (famille) {
+      return { x: famille.nomX, z: famille.nomZ, distance: camera.distancePour(0.34, 0.34, panneau) };
     }
-    return { x: 0, z: 0, distance: camera.distanceDuMonde() };
+    if (continent) {
+      return { x: continent.x, z: continent.z, distance: camera.distancePour(continent.rayon * 0.85, continent.rayon * 0.85, panneau) };
+    }
+    // Vu de biais, le sud paraît plus grand que le nord : on vise un peu plus au sud.
+    return { x: 0, z: 0.25, distance: camera.distanceDuMonde() * 1.03 };
   }
 
   // Zoomer assez près ouvre le projet. Dézoomer assez loin le referme.
-  function accorderAdresseAuZoom() {
-    const { distance, x, z } = camera.etat;
+  function accorderAdresseAuZoom(pointZoome) {
+    const { distance } = camera.etat;
     if (projetOuvert) {
       if (distance > distanceDuProjet * 1.5) {
         garderLaVue = true;
@@ -139,9 +144,16 @@ function explorer(monde, altitude, dessiner) {
       }
       return;
     }
-    const seuil = camera.distancePour(0.45, 0.45, { largeur: 0, hauteur: 0 });
-    const proche = monde.projets.find((projet) => Math.hypot(projet.x - x, projet.z - z) < 0.35);
-    if (proche && distance < seuil) {
+    const seuil = camera.distancePour(0.45, 0.6, { largeur: 0, hauteur: 0 });
+    if (!pointZoome || distance > seuil) {
+      return;
+    }
+    // Le projet doit être sous les doigts : sinon, on explore les domaines voisins.
+    const proche = monde.projets.find((projet) => {
+      const [pixelX, pixelY] = camera.projeter(projet.x, altitude(projet.x, projet.z), projet.z);
+      return Math.hypot(pixelX - pointZoome.x, pixelY - pointZoome.y) < 0.3 * camera.pixelsParUnite();
+    });
+    if (proche) {
       location.hash = `#/projet/${proche.id}`;
     }
   }
@@ -149,7 +161,7 @@ function explorer(monde, altitude, dessiner) {
   function zoomerParBouton(facteur) {
     camera.volerVers({ distance: camera.etat.distance * facteur });
     // Le vol dure un instant : on compare l'arrivée, pas le départ.
-    setTimeout(accorderAdresseAuZoom, 1450);
+    setTimeout(accorderAdresseAuZoom, 1450, { x: scene.clientWidth / 2, y: scene.clientHeight / 2 });
   }
 
   document.querySelector("#zoom-plus").addEventListener("click", () => zoomerParBouton(0.6));
@@ -180,8 +192,11 @@ function lireAdresse(monde) {
     const estValide = Number.isInteger(numero) && numero >= 1 && numero <= projet.etapes.length;
     return { niveau: "projet", projet, numero: estValide ? numero : 0 };
   }
-  const territoire = sorte === "territoire" ? monde.territoires.find(({ id }) => id === identifiant) : undefined;
-  return { niveau: territoire ? "territoire" : "monde", territoire, projet: null, numero: 0 };
+  const famille = sorte === "famille" ? monde.familles.find(({ id }) => id === identifiant) : undefined;
+  const continent = famille
+    ? monde.continents.find(({ familles }) => familles.includes(famille))
+    : monde.continents.find(({ id }) => sorte === "continent" && id === identifiant);
+  return { niveau: continent ? "lieu" : "monde", continent, famille, projet: null, numero: 0 };
 }
 
 demarrer().catch((erreur) => {

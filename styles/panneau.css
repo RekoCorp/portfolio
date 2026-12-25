@@ -28,8 +28,7 @@
 }
 
 .panneau p,
-.panneau ol,
-.panneau dl {
+.panneau ol {
   margin-top: 0.7rem;
 }
 
@@ -40,6 +39,10 @@
 
 .panneau .etape-type {
   margin-top: 0;
+}
+
+.discret {
+  color: var(--couleur-encre-discrete);
 }
 
 .panneau-actions {
@@ -67,15 +70,6 @@
 
 .sommaire a:hover {
   text-decoration: underline;
-}
-
-.parts {
-  display: grid;
-  gap: 0.7rem;
-}
-
-.parts dt {
-  font-weight: 700;
 }
 
 /* --- Liste complète --- */
@@ -115,6 +109,14 @@
   margin-top: 0.6rem;
 }
 
+.liste summary {
+  min-height: var(--cible-tactile);
+  padding-block: 0.6rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.liste ul,
 .liste ol {
   padding-left: 1.5rem;
 }

@@ -1,52 +1,71 @@
 /*
   RÔLE    : repérer les oublis dans les fichiers JSON avant de dessiner.
-  REÇOIT  : les territoires et les projets bruts.
-  PRODUIT : des projets utilisables, et la liste des problèmes en français.
+  REÇOIT  : les continents et les projets bruts.
+  PRODUIT : la liste des problèmes, en français. Vide si tout va bien.
 */
 
 import { nomsDesTypes } from "./creer-element.js";
 
-export function verifierContenu(territoires, projetsBruts) {
-  const problemes = [];
-  const identifiants = territoires.map((territoire) => territoire.id);
+export function trouverProblemes(continents, projets) {
+  const familles = continents.flatMap((continent) => continent.familles ?? []);
+  return [
+    ...continents.flatMap(verifierContinent),
+    ...signalerDoublons([...familles, ...projets]),
+    ...projets.flatMap((projet, rang) => verifierProjet(projet, rang, familles, projets)),
+  ];
+}
 
-  for (const { nom, couleur } of territoires) {
-    if (!/^#[0-9a-f]{6}$/i.test(couleur)) {
-      problemes.push(`Territoire « ${nom} » : la couleur doit ressembler à #6f9fd8.`);
+function verifierContinent({ nom, couleur, familles }) {
+  const problemes = [];
+  if (!/^#[0-9a-f]{6}$/i.test(couleur)) {
+    problemes.push(`Continent « ${nom} » : la couleur doit ressembler à #6f9fd8.`);
+  }
+  if (!familles?.length) {
+    problemes.push(`Continent « ${nom} » : il faut au moins une famille.`);
+  }
+  return problemes;
+}
+
+function signalerDoublons(elements) {
+  const identifiants = elements.map((element) => element.id);
+  return identifiants
+    .filter((id, rang) => id && identifiants.indexOf(id) !== rang)
+    .map((id) => `L'identifiant « ${id} » est utilisé deux fois.`);
+}
+
+function verifierProjet(projet, rang, familles, projets) {
+  const problemes = [];
+  const signaler = (texte) => problemes.push(`Projet « ${projet.nom ?? rang + 1} » : ${texte}`);
+  const existe = (liste, id) => liste.some((element) => element.id === id);
+
+  for (const cle of ["id", "nom", "resume"]) {
+    if (!projet[cle]) {
+      signaler(`il manque « ${cle} ».`);
     }
   }
-
-  const projets = projetsBruts.map((projet, rang) => {
-    const nom = projet.nom ?? `numéro ${rang + 1}`;
-    const signaler = (texte) => problemes.push(`Projet « ${nom} » : ${texte}`);
-
-    for (const cle of ["id", "nom", "resume"]) {
-      if (!projet[cle]) {
-        signaler(`il manque « ${cle} ».`);
-      }
+  if (!projet.familles?.length) {
+    signaler("il faut au moins une famille.");
+  }
+  for (const id of projet.familles ?? []) {
+    if (!existe(familles, id)) {
+      signaler(`la famille « ${id} » n'existe pas dans domaines.json.`);
     }
-    const domaines = (projet.territoires ?? []).filter((identifiant) => identifiants.includes(identifiant));
-    if (domaines.length === 0 || domaines.length < projet.territoires.length) {
-      signaler(`« territoires » doit citer des « id » de territoires.json.`);
+  }
+  for (const { projet: id } of projet.vientDe ?? []) {
+    if (!existe(projets, id)) {
+      signaler(`« vientDe » cite un projet inconnu, « ${id} ».`);
     }
-    const etapes = projet.etapes ?? [];
-    for (const etape of etapes) {
-      if (!nomsDesTypes[etape.type]) {
-        signaler(`type d'étape inconnu « ${etape.type} ».`);
-      }
-      if (!etape.titre || !etape.texte) {
-        signaler("une étape n'a pas de « titre » ou de « texte ».");
-      }
+  }
+  if (!projet.etapes?.length) {
+    signaler("il faut au moins une étape.");
+  }
+  for (const etape of projet.etapes ?? []) {
+    if (!nomsDesTypes[etape.type]) {
+      signaler(`type d'étape inconnu « ${etape.type} ».`);
     }
-    return {
-      ...projet,
-      nom,
-      id: projet.id ?? `projet-${rang + 1}`,
-      resume: projet.resume ?? "",
-      territoires: domaines,
-      etapes: etapes.map((etape) => ({ ...etape, titre: etape.titre ?? "", texte: etape.texte ?? "" })),
-    };
-  });
-
-  return { projets, problemes };
+    if (!etape.titre || !etape.texte) {
+      signaler("une étape n'a pas de « titre » ou de « texte ».");
+    }
+  }
+  return problemes;
 }

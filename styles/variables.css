@@ -5,8 +5,8 @@
 
   IDÉE    : une carte topographique imprimée : mer bleue, terres colorées,
   courbes de niveau et sentier rouge.
-  Les couleurs du relief sont ailleurs : territoires dans
-  contenu/territoires.json, mer et sommets dans scripts/dessiner-relief.js.
+  Les couleurs du relief sont ailleurs : continents dans
+  contenu/domaines.json, mer et sommets dans scripts/dessiner-relief.js.
 */
 
 /* Police hébergée ici : aucune demande à un tiers, donc aucun traceur. */

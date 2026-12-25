@@ -20,7 +20,7 @@
   <meta name="robots" content="noindex">
 
   <title>RekoCorp : la carte de mes projets</title>
-  <meta name="description" content="Des outils simples pour être plus libre au quotidien. Un monde à explorer : mes projets, leurs problèmes, leurs erreurs et ce que j'en ai appris.">
+  <meta name="description" content="Des outils simples pour être plus libre au quotidien. Une carte de tous les domaines et de mes projets : problèmes, erreurs et ce que j'en ai appris.">
   <meta name="theme-color" content="#5d9db5">
 
   <!-- Icône vide : évite que le navigateur réclame un fichier absent. -->
@@ -36,7 +36,7 @@
 
   <!-- Pour les machines : adresses directes des données, sans JavaScript. -->
   <link rel="alternate" type="application/json" href="contenu/projets.json" title="Projets">
-  <link rel="alternate" type="application/json" href="contenu/territoires.json" title="Territoires">
+  <link rel="alternate" type="application/json" href="contenu/domaines.json" title="Domaines">
 </head>
 <body data-niveau="monde">
 
@@ -52,11 +52,15 @@
     <!-- La scène superpose trois couches, de l'arrière vers l'avant. -->
     <div class="scene" id="scene">
       <canvas class="relief" id="relief" aria-hidden="true"></canvas>
-      <svg class="traces" id="traces" aria-hidden="true"></svg>
+      <svg class="traces" id="traces" aria-hidden="true">
+        <marker id="fleche" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+          <path class="fleche" d="M0 0 10 5 0 10z"></path>
+        </marker>
+      </svg>
       <div class="reperes" id="reperes"></div>
     </div>
 
-    <p class="aide" id="aide">Touchez une montagne pour ouvrir le projet.</p>
+    <p class="aide" id="aide">Zoomez pour découper la carte. Touchez un projet pour l'ouvrir.</p>
 
     <div class="zoom" role="group" aria-label="Zoom de la carte">
       <button class="bouton" id="zoom-plus" type="button" aria-label="Zoomer">+</button>
@@ -77,8 +81,10 @@
   <!-- Version texte complète : pour lire vite, au clavier ou sans carte. -->
   <dialog class="liste" id="liste" aria-labelledby="titre-liste">
     <form method="dialog"><button class="bouton">Revenir à la carte</button></form>
-    <h2 id="titre-liste">Tous les projets</h2>
-    <div id="contenu-liste"></div>
+    <h2 id="titre-liste">Les projets</h2>
+    <div id="liste-projets"></div>
+    <h2>Tous les domaines</h2>
+    <div id="liste-domaines"></div>
     <h2>Contact</h2>
     <!-- Page publique : n'écrire ici que ce que tout le monde peut voir. -->
     <p><a href="https://github.com/RekoCorp">github.com/RekoCorp</a></p>

@@ -1,0 +1,166 @@
+[
+  {
+    "id": "technologie",
+    "nom": "Technologie",
+    "couleur": "#5f97dc",
+    "familles": [
+      {"id": "ia", "nom": "IA", "domaines": ["modèles", "agents", "langage", "vision", "IA locale", "évaluation"]},
+      {"id": "logiciel", "nom": "Logiciel", "domaines": ["web", "mobile", "applications métier", "logiciel libre", "tests"]},
+      {"id": "donnees", "nom": "Données", "domaines": ["analyse", "bases de données", "statistiques", "visualisation", "cartographie"]},
+      {"id": "infrastructure", "nom": "Infrastructure", "domaines": ["systèmes", "réseaux", "cloud", "stockage", "virtualisation", "supervision"]},
+      {"id": "cybersecurite", "nom": "Cybersécurité", "domaines": ["défense", "tests d'intrusion", "investigation", "cryptographie", "vie privée"]},
+      {"id": "automatisation", "nom": "Automatisation", "domaines": ["scripts", "objets connectés", "domotique", "orchestration"]},
+      {"id": "electronique", "nom": "Électronique", "domaines": ["circuits", "microcontrôleurs", "capteurs", "semi-conducteurs", "radio"]},
+      {"id": "robotique", "nom": "Robotique", "domaines": ["robots mobiles", "drones", "bras robotisés", "humanoïdes", "navigation"]},
+      {"id": "telecommunications", "nom": "Télécommunications", "domaines": ["fibre", "téléphonie mobile", "satellite", "radioamateur"]},
+      {"id": "mondes-virtuels", "nom": "Mondes virtuels", "domaines": ["jeux vidéo", "3D", "réalité virtuelle", "réalité augmentée", "simulation"]},
+      {"id": "informatique-quantique", "nom": "Informatique quantique", "domaines": ["qubits", "algorithmes", "cryptographie quantique"]},
+      {"id": "humain-machine", "nom": "Humain-machine", "domaines": ["ergonomie", "accessibilité", "voix", "interfaces cerveau-machine", "prothèses"]}
+    ]
+  },
+  {
+    "id": "industrie",
+    "nom": "Industrie",
+    "couleur": "#d98b4f",
+    "familles": [
+      {"id": "mecanique", "nom": "Mécanique", "domaines": ["moteurs", "usinage", "soudure", "hydraulique", "pneumatique"]},
+      {"id": "fabrication", "nom": "Fabrication", "domaines": ["impression 3D", "découpe laser", "prototypage", "design industriel", "production"]},
+      {"id": "materiaux", "nom": "Matériaux", "domaines": ["métaux", "composites", "polymères", "biomatériaux", "nanomatériaux"]},
+      {"id": "maintenance", "nom": "Maintenance", "domaines": ["diagnostic", "prévention", "remise en état", "pièces"]},
+      {"id": "qualite-et-fiabilite", "nom": "Qualité et fiabilité", "domaines": ["contrôle", "normes", "sûreté", "métrologie"]},
+      {"id": "aeronautique", "nom": "Aéronautique", "domaines": ["avions", "hélicoptères", "planeurs", "navigation aérienne"]},
+      {"id": "spatial", "nom": "Spatial", "domaines": ["satellites", "lanceurs", "exploration", "observation de la Terre"]},
+      {"id": "chimie-appliquee", "nom": "Chimie appliquée", "domaines": ["cosmétique", "parfum", "peintures", "procédés industriels"]}
+    ]
+  },
+  {
+    "id": "energie-et-ressources",
+    "nom": "Énergie et ressources",
+    "couleur": "#e6b93f",
+    "familles": [
+      {"id": "electricite", "nom": "Électricité", "domaines": ["installations", "réseaux électriques", "éclairage", "mesure"]},
+      {"id": "production-d-energie", "nom": "Production d'énergie", "domaines": ["nucléaire", "solaire", "éolien", "hydraulique", "pétrole et gaz", "géothermie"]},
+      {"id": "stockage-d-energie", "nom": "Stockage d'énergie", "domaines": ["batteries", "hydrogène", "chaleur", "pompage"]},
+      {"id": "eau", "nom": "Eau", "domaines": ["traitement", "irrigation", "assainissement", "récupération"]},
+      {"id": "mines-et-sous-sol", "nom": "Mines et sous-sol", "domaines": ["minerais", "forage", "géotechnique", "carrières"]},
+      {"id": "recyclage", "nom": "Recyclage", "domaines": ["tri", "réemploi", "dépollution", "compostage"]}
+    ]
+  },
+  {
+    "id": "habitat-et-mobilite",
+    "nom": "Habitat et mobilité",
+    "couleur": "#c98a6a",
+    "familles": [
+      {"id": "construction", "nom": "Construction", "domaines": ["maçonnerie", "charpente", "couverture", "écoconstruction"]},
+      {"id": "second-oeuvre", "nom": "Second œuvre", "domaines": ["plomberie", "chauffage", "isolation", "peinture", "carrelage"]},
+      {"id": "architecture", "nom": "Architecture", "domaines": ["bâtiment", "intérieur", "patrimoine", "ingénierie"]},
+      {"id": "urbanisme", "nom": "Urbanisme", "domaines": ["ville", "topographie", "géographie", "aménagement"]},
+      {"id": "jardin-et-paysage", "nom": "Jardin et paysage", "domaines": ["jardin", "arbres", "paysagisme", "parcs"]},
+      {"id": "automobile-et-cycles", "nom": "Automobile et cycles", "domaines": ["automobile", "moto", "vélo", "véhicules électriques"]},
+      {"id": "transports", "nom": "Transports", "domaines": ["ferroviaire", "maritime", "routier", "aérien", "transports publics"]}
+    ]
+  },
+  {
+    "id": "artisanat",
+    "nom": "Artisanat",
+    "couleur": "#b9785f",
+    "familles": [
+      {"id": "bois", "nom": "Bois", "domaines": ["menuiserie", "ébénisterie", "lutherie", "sculpture"]},
+      {"id": "metal", "nom": "Métal", "domaines": ["forge", "ferronnerie", "coutellerie", "bijouterie"]},
+      {"id": "terre-et-verre", "nom": "Terre et verre", "domaines": ["céramique", "poterie", "verre", "pierre"]},
+      {"id": "textile-et-cuir", "nom": "Textile et cuir", "domaines": ["couture", "tissage", "maroquinerie", "cordonnerie"]},
+      {"id": "precision", "nom": "Précision", "domaines": ["horlogerie", "optique", "gravure", "restauration d'art"]},
+      {"id": "papier", "nom": "Papier", "domaines": ["reliure", "imprimerie", "calligraphie", "papeterie"]},
+      {"id": "reparation", "nom": "Réparation", "domaines": ["électroménager", "meubles", "outils", "objets anciens"]}
+    ]
+  },
+  {
+    "id": "vivant-et-alimentation",
+    "nom": "Vivant et alimentation",
+    "couleur": "#74b36b",
+    "familles": [
+      {"id": "agriculture", "nom": "Agriculture", "domaines": ["maraîchage", "céréales", "permaculture", "vigne", "arbres fruitiers"]},
+      {"id": "animaux", "nom": "Animaux", "domaines": ["élevage", "dressage", "soins vétérinaires", "apiculture", "aide animale"]},
+      {"id": "foret", "nom": "Forêt", "domaines": ["sylviculture", "bois d'œuvre", "chasse", "cueillette"]},
+      {"id": "mer-et-peche", "nom": "Mer et pêche", "domaines": ["pêche", "aquaculture", "algues", "fonds marins"]},
+      {"id": "ecologie", "nom": "Écologie", "domaines": ["biodiversité", "sols", "milieux naturels", "restauration"]},
+      {"id": "cuisine", "nom": "Cuisine", "domaines": ["gastronomie", "boulangerie", "pâtisserie", "restauration"]},
+      {"id": "transformation", "nom": "Transformation", "domaines": ["fromage", "vin", "bière", "fermentation", "torréfaction", "conservation"]}
+    ]
+  },
+  {
+    "id": "sante-et-corps",
+    "nom": "Santé et corps",
+    "couleur": "#e07f86",
+    "familles": [
+      {"id": "medecine", "nom": "Médecine", "domaines": ["médecine générale", "chirurgie", "urgence", "imagerie", "dentaire"]},
+      {"id": "soins", "nom": "Soins", "domaines": ["soins infirmiers", "rééducation", "grand âge", "handicap"]},
+      {"id": "biotechnologies", "nom": "Biotechnologies", "domaines": ["pharmacie", "génétique", "vaccins", "laboratoire"]},
+      {"id": "esprit", "nom": "Esprit", "domaines": ["psychologie", "sommeil", "méditation", "addictions"]},
+      {"id": "sport", "nom": "Sport", "domaines": ["entraînement", "arts martiaux", "endurance", "sports collectifs"]},
+      {"id": "nutrition", "nom": "Nutrition", "domaines": ["alimentation", "diététique", "hydratation"]},
+      {"id": "beaute-et-bien-etre", "nom": "Beauté et bien-être", "domaines": ["coiffure", "esthétique", "massage", "tatouage"]}
+    ]
+  },
+  {
+    "id": "sciences",
+    "nom": "Sciences",
+    "couleur": "#58b3ab",
+    "familles": [
+      {"id": "mathematiques", "nom": "Mathématiques", "domaines": ["algèbre", "géométrie", "probabilités", "logique", "théorie des jeux"]},
+      {"id": "physique", "nom": "Physique", "domaines": ["mécanique", "optique", "thermodynamique", "physique quantique"]},
+      {"id": "chimie", "nom": "Chimie", "domaines": ["organique", "minérale", "analyse", "électrochimie"]},
+      {"id": "biologie", "nom": "Biologie", "domaines": ["cellule", "évolution", "microbiologie", "botanique", "zoologie"]},
+      {"id": "astronomie", "nom": "Astronomie", "domaines": ["planètes", "étoiles", "cosmologie", "instruments"]},
+      {"id": "terre-et-climat", "nom": "Terre et climat", "domaines": ["géologie", "météorologie", "climat", "océans", "volcans"]},
+      {"id": "sciences-sociales", "nom": "Sciences sociales", "domaines": ["sociologie", "anthropologie", "démographie", "ethnologie"]},
+      {"id": "sciences-cognitives", "nom": "Sciences cognitives", "domaines": ["neurosciences", "mémoire", "perception", "apprentissage"]}
+    ]
+  },
+  {
+    "id": "economie-et-entreprise",
+    "nom": "Économie et entreprise",
+    "couleur": "#8fa94b",
+    "familles": [
+      {"id": "investissement", "nom": "Investissement", "domaines": ["marchés", "or", "obligations", "cryptomonnaies"]},
+      {"id": "macroeconomie", "nom": "Macroéconomie", "domaines": ["monnaie", "croissance", "énergie", "histoire économique"]},
+      {"id": "gestion", "nom": "Gestion", "domaines": ["comptabilité", "fiscalité", "audit", "contrôle"]},
+      {"id": "entrepreneuriat", "nom": "Entrepreneuriat", "domaines": ["création", "stratégie", "financement", "modèle économique"]},
+      {"id": "vente-et-marketing", "nom": "Vente et marketing", "domaines": ["négociation", "marque", "publicité", "relation client"]},
+      {"id": "commerce", "nom": "Commerce", "domaines": ["boutique", "marché", "commerce en ligne", "brocante"]},
+      {"id": "organisation", "nom": "Organisation", "domaines": ["gestion de projet", "logistique", "achats", "ressources humaines"]},
+      {"id": "immobilier", "nom": "Immobilier", "domaines": ["achat", "location", "gestion", "assurance"]}
+    ]
+  },
+  {
+    "id": "creation-et-medias",
+    "nom": "Création et médias",
+    "couleur": "#c57fc0",
+    "familles": [
+      {"id": "image", "nom": "Image", "domaines": ["dessin", "peinture", "photo", "graphisme", "animation", "bande dessinée"]},
+      {"id": "musique-et-son", "nom": "Musique et son", "domaines": ["instrument", "composition", "production", "acoustique"]},
+      {"id": "scene", "nom": "Scène", "domaines": ["théâtre", "danse", "cirque", "humour", "magie"]},
+      {"id": "cinema", "nom": "Cinéma", "domaines": ["scénario", "réalisation", "montage", "effets spéciaux"]},
+      {"id": "ecriture", "nom": "Écriture", "domaines": ["roman", "poésie", "essai", "édition", "traduction"]},
+      {"id": "mode-et-objets", "nom": "Mode et objets", "domaines": ["stylisme", "design d'objet", "décoration", "accessoires"]},
+      {"id": "jeux", "nom": "Jeux", "domaines": ["jeux de société", "échecs", "jeu de rôle", "modélisme"]},
+      {"id": "medias", "nom": "Médias", "domaines": ["journalisme", "vidéo", "podcast", "réseaux sociaux"]}
+    ]
+  },
+  {
+    "id": "humain-et-societe",
+    "nom": "Humain et société",
+    "couleur": "#8d86d1",
+    "familles": [
+      {"id": "enseignement", "nom": "Enseignement", "domaines": ["pédagogie", "formation", "mentorat", "vulgarisation"]},
+      {"id": "histoire", "nom": "Histoire", "domaines": ["archéologie", "archives", "patrimoine", "généalogie"]},
+      {"id": "philosophie-et-religions", "nom": "Philosophie et religions", "domaines": ["philosophie", "éthique", "religions", "spiritualité"]},
+      {"id": "langues-et-cultures", "nom": "Langues et cultures", "domaines": ["langues", "linguistique", "traditions", "littérature"]},
+      {"id": "droit", "nom": "Droit", "domaines": ["civil", "pénal", "travail", "numérique", "propriété intellectuelle"]},
+      {"id": "politique", "nom": "Politique", "domaines": ["administration", "géopolitique", "collectivités", "politiques publiques"]},
+      {"id": "securite-et-secours", "nom": "Sécurité et secours", "domaines": ["pompiers", "police", "défense", "renseignement", "gestion de crise"]},
+      {"id": "lien-social", "nom": "Lien social", "domaines": ["petite enfance", "aide sociale", "associations", "accompagnement"]},
+      {"id": "voyage-et-accueil", "nom": "Voyage et accueil", "domaines": ["tourisme", "hôtellerie", "événementiel", "plein air"]}
+    ]
+  }
+]

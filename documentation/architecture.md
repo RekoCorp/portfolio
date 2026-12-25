@@ -9,7 +9,7 @@
 ## Trajet des données
 
 ```
-contenu/projets.json + contenu/territoires.json
+contenu/projets.json + contenu/domaines.json
    ↓
 scripts/charger-contenu.js     lit les fichiers
    ↓
@@ -35,7 +35,7 @@ son lien à partager.
 |---|---|
 | `index.html` | Squelette, nom, phrase d'accueil, contact |
 | `contenu/projets.json` | Les projets et leurs étapes |
-| `contenu/territoires.json` | Les domaines et leurs couleurs |
+| `contenu/domaines.json` | Les continents, familles et domaines |
 | `styles/variables.css` | Valeurs réglables de l'interface |
 | `styles/base.css` | Règles générales, boutons |
 | `styles/carte.css` | En-tête, repères, sentier, zoom |
@@ -43,7 +43,7 @@ son lien à partager.
 | `scripts/principal.js` | Point d'entrée, adresse de la page |
 | `scripts/charger-contenu.js` | Lecture des fichiers JSON |
 | `scripts/verifier-contenu.js` | Recherche des oublis |
-| `scripts/placer-monde.js` | Position des territoires et des montagnes |
+| `scripts/placer-monde.js` | Position des continents, familles et montagnes |
 | `scripts/calculer-relief.js` | Altitude, côtes et montagnes |
 | `scripts/dessiner-relief.js` | Dessin WebGL : couleurs, ombres, courbes de niveau |
 | `scripts/camera.js` | Point de vue, zoom, vols |
@@ -56,14 +56,26 @@ son lien à partager.
 | `.nojekyll` | Demande à GitHub de publier les fichiers tels quels |
 | `.github/workflows/publier.yml` | Publication automatique de `main` |
 
+## Les trois niveaux de zoom
+
+| Niveau | Ce qui s'affiche | Adresse |
+|---|---|---|
+| Continents | 11 grands ensembles | `#/continent/sciences` |
+| Familles | 87 familles | `#/famille/ia` |
+| Domaines | 378 domaines | (pas d'adresse) |
+
+`scripts/afficher-reperes.js` choisit le niveau selon le grossissement et le note
+dans `data-detail`. `styles/carte.css` montre ou cache les noms correspondants.
+
 ## Ce que la carte veut dire
 
 | Sur la carte | Sens |
 |---|---|
-| Territoire coloré | Un domaine où il y a au moins un projet |
-| Territoire pâle, « à explorer » | Un domaine sans projet |
-| Montagne entre deux territoires | Un projet qui croise ces domaines |
+| Continent central | La technologie, reliée à tous les autres |
+| Montagne | Un projet, dans sa famille principale |
 | Hauteur de la montagne | Nombre d'étapes racontées |
+| Pointillés blancs épais | Les autres familles que le projet croise |
+| Flèche rouge | Un projet qui en a fait naître un autre |
 | Sentier rouge | L'histoire du projet, du problème au résultat |
 
 ## Quand quelque chose casse
