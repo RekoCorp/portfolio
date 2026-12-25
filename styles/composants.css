@@ -1,0 +1,70 @@
+/*
+  RÔLE    : apparence des éléments réutilisables (menu, cartes, messages).
+  REÇOIT  : les variables de variables.css et les classes posées par
+            index.html et scripts/afficher-sections.js.
+  PRODUIT : l'apparence de chaque élément.
+*/
+
+/* --- Lien d'évitement --- */
+/* Sorti de l'écran et non masqué : "display: none" le retirerait du clavier. */
+.lien-evitement {
+  position: absolute;
+  left: -999rem;
+}
+
+.lien-evitement:focus {
+  position: static;
+}
+
+/* --- En-tête et menu --- */
+.nom {
+  font-weight: bold;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--espace-moyen);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu a {
+  /* Agrandit la zone à toucher sur mobile. */
+  display: inline-block;
+  padding-block: var(--espace-petit);
+}
+
+/* --- Cartes --- */
+.carte {
+  margin-block: var(--espace-moyen);
+  padding: var(--espace-moyen);
+  border: 1px solid var(--couleur-bordure);
+  background: var(--couleur-carte);
+}
+
+.carte h3 {
+  margin-top: 0;
+  font-size: var(--taille-titre-carte);
+}
+
+.carte dl {
+  margin: 0;
+}
+
+.carte dt {
+  font-weight: bold;
+}
+
+.carte dd {
+  margin: 0 0 var(--espace-petit);
+}
+
+/* --- Messages --- */
+/* Un trait en plus de la couleur : l'alerte reste visible pour un daltonien. */
+.message {
+  padding-left: var(--espace-moyen);
+  border-left: 4px solid var(--couleur-alerte);
+  color: var(--couleur-alerte);
+}

@@ -1,0 +1,55 @@
+/*
+  RÔLE    : règles générales, valables pour toute la page.
+  REÇOIT  : les variables de variables.css.
+  PRODUIT : l'apparence par défaut des balises HTML.
+*/
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: var(--largeur-lecture);
+  margin: 0 auto;
+  padding: var(--espace-moyen);
+  background: var(--couleur-fond);
+  color: var(--couleur-texte);
+  font-family: var(--police-texte);
+  font-size: var(--taille-texte);
+  line-height: 1.6;
+  /* Une adresse web très longue ferait déborder la page sur mobile. */
+  overflow-wrap: anywhere;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+}
+
+h1 {
+  /* S'adapte à l'écran, avec un minimum et un maximum lisibles. */
+  font-size: clamp(1.5rem, 5vw, 2.25rem);
+}
+
+h2 {
+  font-size: var(--taille-titre-section);
+}
+
+section {
+  margin-block: var(--espace-grand);
+}
+
+a {
+  color: var(--couleur-lien);
+}
+
+/* Sans ce contour, on ne sait plus où l'on se trouve au clavier. */
+a:focus-visible {
+  outline: 3px solid var(--couleur-lien);
+  outline-offset: 3px;
+}
+
+/* La zone principale reçoit le focus par programme : un contour y serait inutile. */
+main:focus {
+  outline: none;
+}

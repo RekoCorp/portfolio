@@ -1,0 +1,29 @@
+/*
+  RÔLE    : toutes les valeurs réglables de l'apparence, au même endroit.
+  REÇOIT  : rien.
+  PRODUIT : des variables utilisées par base.css et composants.css.
+*/
+:root {
+  /* Couleurs. Garder un fort contraste entre le texte et les fonds. */
+  --couleur-fond: #fdfcf9;
+  --couleur-carte: #ffffff;
+  --couleur-texte: #1c1c1c;
+  --couleur-lien: #1f4e79;
+  --couleur-bordure: #cfcac0;
+  --couleur-alerte: #8a3300;
+
+  /* Police déjà installée chez le visiteur : aucun téléchargement, aucun traceur. */
+  --police-texte: system-ui, sans-serif;
+
+  /* En "rem" : les tailles suivent le réglage choisi par le visiteur. */
+  --taille-texte: 1.0625rem;
+  --taille-titre-section: 1.6rem;
+  --taille-titre-carte: 1.2rem;
+
+  --espace-petit: 0.5rem;
+  --espace-moyen: 1rem;
+  --espace-grand: 3rem;
+
+  /* Une ligne trop longue fatigue l'oeil. */
+  --largeur-lecture: 46rem;
+}
