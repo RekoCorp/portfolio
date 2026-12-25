@@ -28,13 +28,13 @@ jobs:
       url: ${{ steps.mise-en-ligne.outputs.page_url }}
     steps:
       - name: Récupérer les fichiers
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Préparer GitHub Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - name: Emballer le site
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: .
       - name: Mettre en ligne
         id: mise-en-ligne
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
