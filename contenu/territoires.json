@@ -2,31 +2,37 @@
   {
     "id": "numerique",
     "nom": "Numérique et IA",
-    "description": "Comprendre les machines, les diriger et vérifier ce qu'elles produisent.",
+    "description": "Garder la main sur ses machines, ses données et ses outils.",
     "couleur": "#6f9fd8"
   },
   {
-    "id": "creation",
-    "nom": "Création visuelle",
-    "description": "Donner une forme claire et personnelle à une idée.",
+    "id": "humain",
+    "nom": "Humain et transmission",
+    "description": "Aider, expliquer et apprendre avec les autres.",
     "couleur": "#e58a6b"
   },
   {
-    "id": "transmission",
-    "nom": "Humain et transmission",
-    "description": "Aider, expliquer et apprendre avec les autres.",
+    "id": "vivant",
+    "nom": "Vivant",
+    "description": "Cultiver, se nourrir, prendre soin des animaux et du corps.",
+    "couleur": "#7cb679"
+  },
+  {
+    "id": "habitat",
+    "nom": "Habitat",
+    "description": "Construire, réparer et se déplacer plus simplement.",
     "couleur": "#bd8cc7"
   },
   {
-    "id": "materiel",
-    "nom": "Matériel et réseaux",
-    "description": "Monter, réparer et sécuriser des machines réelles.",
+    "id": "technique",
+    "nom": "Technique et énergie",
+    "description": "Fabriquer, entretenir et produire ce dont on dépend.",
     "couleur": "#e3b04b"
   },
   {
     "id": "economie",
-    "nom": "Économie et données",
-    "description": "Lire le monde à travers des chiffres vérifiés.",
-    "couleur": "#7cb679"
+    "nom": "Économie",
+    "description": "Comprendre l'argent et le monde pour décider librement.",
+    "couleur": "#58b3ab"
   }
 ]

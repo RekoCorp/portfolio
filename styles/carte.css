@@ -63,8 +63,8 @@
 }
 
 h1 {
-  max-width: 15ch;
-  font-size: clamp(1.35rem, 0.9rem + 1.6vw, 2.3rem);
+  max-width: 19ch;
+  font-size: clamp(1.15rem, 0.85rem + 1.25vw, 1.95rem);
   font-weight: 700;
   font-stretch: var(--largeur-titre);
   letter-spacing: -0.015em;

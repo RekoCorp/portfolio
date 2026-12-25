@@ -76,6 +76,14 @@ ajoute une nouvelle qui la remplace.
 - **À revoir si :** la carte dépasse une quinzaine de projets. Les noms seront
   alors trop serrés sur téléphone.
 
+## 12. Une intention en accueil, six territoires
+
+- **Raison :** le but (rendre les gens plus libres au quotidien) relie des
+  domaines très différents mieux qu'une liste de compétences.
+- **Prix accepté :** la phrase est une promesse. Elle doit être prouvée par des
+  projets qui servent à d'autres personnes.
+- **À revoir si :** après quelques projets, un territoire reste toujours vide.
+
 ## Modèle
 
 ```

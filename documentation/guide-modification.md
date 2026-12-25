@@ -2,6 +2,13 @@
 
 Après chaque changement, rechargez la page et regardez le résultat.
 
+## Avant d'ajouter un projet
+
+1. **Libre :** dépend-on moins d'un abonnement, d'une plateforme ou d'un expert ?
+2. **Simple :** la personne gagne-t-elle du temps sans devenir technicienne ?
+3. **Utile :** quelqu'un d'autre que moi s'en sert-il vraiment ?
+4. **Formateur :** est-ce que j'y apprends quelque chose de nouveau ?
+
 ## Ajouter un projet
 
 Dans `contenu/projets.json`, ajoutez ce bloc avant le `]` final. Mettez une
@@ -12,7 +19,7 @@ virgule **entre** les projets, jamais après le dernier.
   "id": "mon-projet",
   "nom": "Nom court",
   "resume": "Une phrase qui dit à quoi sert le projet.",
-  "territoires": ["numerique", "materiel"],
+  "territoires": ["numerique", "habitat"],
   "lien": "https://...",
   "partHumaine": "Ce que j'ai décidé, vérifié ou fabriqué.",
   "partIa": "Ce que l'IA a produit.",
