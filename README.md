@@ -1,5 +1,7 @@
 # portfolio
 
+**Site en ligne : <https://rekocorp.github.io/portfolio/>**
+
 Un registre de preuves, de décisions et de responsabilités.
 HTML, CSS et JavaScript natifs : rien à installer, rien à compiler.
 
@@ -24,8 +26,14 @@ empêchent alors la page de charger ses scripts et ses contenus.
 | Une preuve, une décision, un échec, une valeur... | `contenu/` : un fichier par espace |
 | Mon nom, ma déclaration, mon contact | `index.html` |
 | Une couleur, une taille, un espacement | `styles/variables.css` |
-| L'apparence des cartes ou du menu | `styles/composants.css` |
+| L'apparence du menu, des sceaux ou des cartes | `styles/composants.css` |
+| La mise en page propre à un espace | `styles/espaces.css` |
 | Les champs affichés dans une carte | `scripts/afficher-sections.js` |
+
+## Publier
+
+Tout ce qui arrive sur la branche `main` est publié par GitHub Pages en quelques
+minutes. Essayez donc vos changements sur votre ordinateur avant.
 
 ## Aller plus loin
 

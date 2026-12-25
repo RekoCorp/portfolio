@@ -4,16 +4,24 @@
   REÇOIT  : l'apparence (dossier styles) et les contenus (dossier contenu,
             insérés par scripts/principal.js).
   PRODUIT : la page que voit le visiteur.
+
+  À REMPLIR : cherchez class="a-completer". Remplacez toute la balise
+  <span class="a-completer">...</span> par votre texte.
 -->
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- "viewport-fit=cover" : la page connaît la place prise par l'encoche. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
   <!-- Sécurité : le navigateur refuse tout ce qui ne vient pas de ce site.
        Un script étranger ajouté par erreur ou par malveillance est bloqué. -->
   <meta http-equiv="Content-Security-Policy"
         content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+
+  <!-- Demande aux moteurs de recherche d'ignorer la page tant qu'elle est un
+       spécimen. SUPPRIMEZ CETTE LIGNE quand vos vraies preuves sont en place. -->
+  <meta name="robots" content="noindex">
 
   <title>Portfolio : preuves et responsabilités</title>
   <meta name="description" content="Registre de preuves, de décisions et de responsabilités.">
@@ -21,15 +29,28 @@
   <!-- Icône vide : évite que le navigateur réclame un fichier absent. -->
   <link rel="icon" href="data:,">
 
-  <!-- L'ordre compte : les variables doivent exister avant d'être utilisées. -->
+  <!-- Chargée en avance : évite que les titres changent de forme à l'ouverture. -->
+  <link rel="preload" href="medias/polices/archivo.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- L'ordre compte : les variables d'abord, les cas particuliers à la fin. -->
   <link rel="stylesheet" href="styles/variables.css">
   <link rel="stylesheet" href="styles/base.css">
   <link rel="stylesheet" href="styles/composants.css">
+  <link rel="stylesheet" href="styles/espaces.css">
 
+  <!-- Sans "module" : doit agir avant l'affichage, sinon la page clignote. -->
+  <script src="scripts/changer-lumiere.js"></script>
   <script type="module" src="scripts/principal.js"></script>
 
-  <!-- Données structurées : décrivent la page aux moteurs de recherche et aux IA.
-       À tenir identiques à la déclaration visible plus bas. -->
+  <!-- Pour les machines : adresses directes des données, sans JavaScript. -->
+  <link rel="alternate" type="application/json" href="contenu/preuves.json" title="Preuves">
+  <link rel="alternate" type="application/json" href="contenu/decisions.json" title="Décisions">
+  <link rel="alternate" type="application/json" href="contenu/echecs.json" title="Échecs">
+  <link rel="alternate" type="application/json" href="contenu/atelier.json" title="Atelier">
+  <link rel="alternate" type="application/json" href="contenu/ancrage.json" title="Ancrage">
+  <link rel="alternate" type="application/json" href="contenu/boussole.json" title="Boussole">
+
+  <!-- Pour les machines : qui parle. À tenir identique à la déclaration visible. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -47,9 +68,19 @@
   <!-- Permet au clavier de sauter le menu. Visible seulement quand il est actif. -->
   <a class="lien-evitement" href="#contenu-principal">Aller au contenu</a>
 
+  <!-- Dégradé partagé par toutes les gravures, comme l'encre irisée d'un billet. -->
+  <svg class="reserve-encres" width="0" height="0" aria-hidden="true">
+    <linearGradient id="encre-irisee" x1="0" y1="0" x2="1" y2="1">
+      <stop class="encre-debut" offset="0.1"></stop>
+      <stop class="encre-milieu" offset="0.5"></stop>
+      <stop class="encre-fin" offset="0.9"></stop>
+    </linearGradient>
+  </svg>
+
   <header class="entete">
-    <p class="nom">[À COMPLÉTER : nom public]</p>
-    <nav aria-label="Navigation principale">
+    <p class="nom"><span class="a-completer">Votre nom</span></p>
+    <!-- Sur téléphone, ce menu passe en bas de l'écran, sous le pouce. -->
+    <nav class="navigation" aria-label="Navigation principale">
       <ul class="menu">
         <li><a href="#declaration">Déclaration</a></li>
         <li><a href="#preuves">Preuves</a></li>
@@ -61,64 +92,107 @@
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
+    <!-- Caché tant que JavaScript n'est pas là pour le faire fonctionner. -->
+    <button class="bouton-lumiere" id="bouton-lumiere" type="button" aria-pressed="false" hidden>Lumière UV</button>
   </header>
 
   <main id="contenu-principal" tabindex="-1">
 
     <!-- Écrite ici, et non en JSON : l'essentiel reste lisible sans JavaScript. -->
-    <section id="declaration">
-      <h1>
-        Je réponds de [À COMPLÉTER : résultat]
-        pour [À COMPLÉTER : public],
-        en croisant [À COMPLÉTER : domaine 1]
-        et [À COMPLÉTER : domaine 2].
-      </h1>
+    <section id="declaration" class="declaration">
+      <div class="grand-sceau" id="grand-sceau" aria-hidden="true"></div>
+      <div class="declaration-texte">
+        <h1>
+          Je réponds de <span class="a-completer">tel&nbsp;résultat</span>
+          pour <span class="a-completer">tel&nbsp;public</span>,
+          en croisant <span class="a-completer">tel&nbsp;domaine</span>
+          et <span class="a-completer">tel&nbsp;autre</span>.
+        </h1>
+        <p class="etat-registre" id="etat-registre"></p>
+        <p class="avis-specimen" id="avis-specimen" hidden>Cette page est un spécimen. Les champs en pointillés attendent de vraies informations : rien n'a été inventé.</p>
+      </div>
     </section>
 
     <!-- Les 6 espaces suivants sont remplis par JavaScript.
          "data-contenu" indique le fichier JSON : preuves = contenu/preuves.json.
          Le message d'attente reste visible si JavaScript ne démarre pas. -->
-    <section id="preuves">
-      <h2>Preuves</h2>
-      <p>Des problèmes réels, traités pour de vrais utilisateurs.</p>
-      <div data-contenu="preuves"><p class="message">Contenu non chargé. JavaScript et un serveur sont nécessaires : voir README.md.</p></div>
+    <section id="preuves" class="espace">
+      <div class="frise" data-frise="preuves" aria-hidden="true"></div>
+      <div class="espace-titre">
+        <h2>Preuves</h2>
+        <p>Des problèmes réels, traités pour de vrais utilisateurs.</p>
+      </div>
+      <div class="espace-pieces" data-contenu="preuves">
+        <p class="message">Contenu non affiché. <a href="contenu/preuves.json">Lire les données de cet espace</a></p>
+      </div>
     </section>
 
-    <section id="decisions">
-      <h2>Décisions</h2>
-      <p>Ce que j'ai choisi, le risque accepté et ses conséquences.</p>
-      <div data-contenu="decisions"><p class="message">Contenu non chargé. JavaScript et un serveur sont nécessaires : voir README.md.</p></div>
+    <section id="decisions" class="espace">
+      <div class="frise" data-frise="decisions" aria-hidden="true"></div>
+      <div class="espace-titre">
+        <h2>Décisions</h2>
+        <p>Ce que j'ai choisi, le risque accepté et ce qui a suivi.</p>
+      </div>
+      <div class="espace-pieces" data-contenu="decisions">
+        <p class="message">Contenu non affiché. <a href="contenu/decisions.json">Lire les données de cet espace</a></p>
+      </div>
     </section>
 
-    <section id="echecs">
-      <h2>Échecs</h2>
-      <p>Ce qui a cassé, et ce que la correction a renforcé.</p>
-      <div data-contenu="echecs"><p class="message">Contenu non chargé. JavaScript et un serveur sont nécessaires : voir README.md.</p></div>
+    <section id="echecs" class="espace">
+      <div class="frise" data-frise="echecs" aria-hidden="true"></div>
+      <div class="espace-titre">
+        <h2>Échecs</h2>
+        <p>Ce qui a cassé, et ce que la réparation a rendu plus solide.</p>
+      </div>
+      <div class="espace-pieces" data-contenu="echecs">
+        <p class="message">Contenu non affiché. <a href="contenu/echecs.json">Lire les données de cet espace</a></p>
+      </div>
     </section>
 
-    <section id="atelier">
-      <h2>Atelier</h2>
-      <p>Pour chaque projet, la part de l'humain et celle de l'IA.</p>
-      <div data-contenu="atelier"><p class="message">Contenu non chargé. JavaScript et un serveur sont nécessaires : voir README.md.</p></div>
+    <section id="atelier" class="espace">
+      <div class="frise" data-frise="atelier" aria-hidden="true"></div>
+      <div class="espace-titre">
+        <h2>Atelier</h2>
+        <p>Pour chaque projet, la part de l'humain et celle de l'IA.</p>
+      </div>
+      <div class="espace-pieces" data-contenu="atelier">
+        <p class="message">Contenu non affiché. <a href="contenu/atelier.json">Lire les données de cet espace</a></p>
+      </div>
     </section>
 
-    <section id="ancrage">
-      <h2>Ancrage</h2>
-      <p>Un savoir-faire concret, une culture, un lieu, une transmission.</p>
-      <div data-contenu="ancrage"><p class="message">Contenu non chargé. JavaScript et un serveur sont nécessaires : voir README.md.</p></div>
+    <section id="ancrage" class="espace">
+      <div class="frise" data-frise="ancrage" aria-hidden="true"></div>
+      <div class="espace-titre">
+        <h2>Ancrage</h2>
+        <p>Un savoir-faire concret, une culture, un lieu, une transmission.</p>
+      </div>
+      <div class="espace-pieces" data-contenu="ancrage">
+        <p class="message">Contenu non affiché. <a href="contenu/ancrage.json">Lire les données de cet espace</a></p>
+      </div>
     </section>
 
-    <section id="boussole">
-      <h2>Boussole</h2>
-      <p>Ce que je défends et ce que je refuse de déléguer.</p>
-      <div data-contenu="boussole"><p class="message">Contenu non chargé. JavaScript et un serveur sont nécessaires : voir README.md.</p></div>
+    <section id="boussole" class="espace">
+      <div class="frise" data-frise="boussole" aria-hidden="true"></div>
+      <div class="espace-titre">
+        <h2>Boussole</h2>
+        <p>Ce que je défends et ce que je refuse de déléguer.</p>
+      </div>
+      <div class="espace-pieces" data-contenu="boussole">
+        <p class="message">Contenu non affiché. <a href="contenu/boussole.json">Lire les données de cet espace</a></p>
+      </div>
     </section>
 
     <!-- Page publique : n'écrire ici que ce que tout le monde peut voir. -->
-    <section id="contact">
+    <section id="contact" class="contact">
       <h2>Contact</h2>
-      <p>[À COMPLÉTER : moyen de contact public]</p>
+      <p class="contact-moyen"><span class="a-completer">Votre moyen de contact public</span></p>
     </section>
   </main>
+
+  <footer class="pied">
+    <h2>Lire les sceaux</h2>
+    <p>Chaque sceau est dessiné à partir du texte qu'il accompagne. Changez une virgule, et le dessin change. Il ne prouve pas que le texte est vrai : il rend visible toute modification.</p>
+    <p>La lumière UV affiche les empreintes complètes et fait ressortir ce qui manque.</p>
+  </footer>
 </body>
 </html>

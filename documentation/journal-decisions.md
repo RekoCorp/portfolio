@@ -29,6 +29,31 @@ ajoute une nouvelle qui la remplace.
 - **Prix accepté :** ajouter une vidéo ou une police externe demandera de
   modifier cette règle volontairement.
 
+## 5. Un papier de sécurité comme langage visuel
+
+- **Raison :** quand tout peut être généré, la valeur est dans ce qui se vérifie.
+  Les gravures ne décorent pas : elles sont calculées depuis les textes.
+- **Prix accepté :** un sceau montre une modification, pas la vérité du texte.
+- **À revoir si :** une signature numérique personnelle devient nécessaire pour
+  prouver l'auteur.
+
+## 6. Une version vide assumée comme « Spécimen »
+
+- **Raison :** ne rien inventer, tout en montrant le résultat final.
+- **Prix accepté :** la page demande aux moteurs de recherche de l'ignorer
+  (`noindex`) jusqu'à ce qu'elle soit remplie.
+
+## 7. Menu en bas de l'écran sur téléphone
+
+- **Raison :** il reste sous le pouce et montre toujours l'espace lu.
+- **Prix accepté :** les huit liens ne tiennent pas tous : la barre défile.
+
+## 8. Publication depuis `main` avec GitHub Pages
+
+- **Raison :** gratuit, sans serveur à entretenir.
+- **Prix accepté :** dépendance à GitHub. Les fichiers restent natifs, donc
+  déplaçables chez n'importe quel hébergeur.
+
 ## Modèle
 
 ```

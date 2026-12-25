@@ -7,49 +7,80 @@
   box-sizing: border-box;
 }
 
+html {
+  /* Laisse la place de l'en-tête fixe quand on suit un lien du menu. */
+  scroll-padding-top: calc(var(--hauteur-entete) + var(--espace-moyen));
+  /* Empêche le téléphone d'agrandir le texte quand on le tourne. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 body {
-  max-width: var(--largeur-lecture);
-  margin: 0 auto;
-  padding: var(--espace-moyen);
+  margin: 0;
   background: var(--couleur-fond);
   color: var(--couleur-texte);
   font-family: var(--police-texte);
   font-size: var(--taille-texte);
-  line-height: 1.6;
+  line-height: 1.55;
   /* Une adresse web très longue ferait déborder la page sur mobile. */
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd {
+  margin: 0;
 }
 
 h1,
 h2,
 h3 {
-  line-height: 1.25;
+  font-stretch: var(--largeur-titre);
+  line-height: 1.12;
+  text-wrap: balance;
 }
 
 h1 {
-  /* S'adapte à l'écran, avec un minimum et un maximum lisibles. */
-  font-size: clamp(1.5rem, 5vw, 2.25rem);
+  font-size: var(--taille-declaration);
+  font-weight: 560;
+  letter-spacing: -0.02em;
 }
 
 h2 {
-  font-size: var(--taille-titre-section);
+  font-size: var(--taille-titre-espace);
+  font-weight: 640;
+  letter-spacing: -0.015em;
 }
 
-section {
-  margin-block: var(--espace-grand);
+h3 {
+  font-size: var(--taille-forte);
+  font-weight: 600;
 }
 
 a {
-  color: var(--couleur-lien);
+  color: inherit;
+  text-decoration-color: var(--encre-petrole);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
 }
 
 /* Sans ce contour, on ne sait plus où l'on se trouve au clavier. */
-a:focus-visible {
-  outline: 3px solid var(--couleur-lien);
+:focus-visible {
+  outline: 3px solid var(--encre-prune);
   outline-offset: 3px;
 }
 
 /* La zone principale reçoit le focus par programme : un contour y serait inutile. */
 main:focus {
   outline: none;
+}
+
+/* Le défilement animé peut donner la nausée : seulement si le visiteur l'accepte. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }

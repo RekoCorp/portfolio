@@ -22,13 +22,25 @@ Gardez toutes les clés du modèle. Le geste est le même pour les autres espace
 
 ## Changer la déclaration, le nom ou le contact
 
-Dans `index.html`, cherchez `À COMPLÉTER`. Le nom et la déclaration y figurent
-**deux fois** : dans la page visible et dans les données pour les machines
-(`application/ld+json`, en haut). Gardez les deux identiques.
+Dans `index.html`, cherchez `a-completer`. Remplacez **toute la balise** par votre texte :
+
+```html
+Avant : Je réponds de <span class="a-completer">tel&nbsp;résultat</span>
+Après : Je réponds de la fiabilité des machines
+```
+
+Le nom et la déclaration figurent aussi dans les données pour les machines
+(`application/ld+json`, en haut du fichier). Gardez les deux identiques.
+
+## Passer du spécimen au vrai portfolio
+
+1. Remplissez tous les champs. La mention « Spécimen » disparaît d'elle-même.
+2. Dans `index.html`, supprimez la ligne `<meta name="robots" content="noindex">`.
+   Elle demande aux moteurs de recherche d'ignorer la page.
 
 ## Changer une couleur
 
-Modifiez la valeur dans `styles/variables.css`. Vérifiez que le texte reste
+Modifiez la valeur dans `styles/variables.css`, pour le jour **et** pour l'UV. Vérifiez que le texte reste
 facile à lire sur son fond.
 
 ## Ajouter un champ à une carte

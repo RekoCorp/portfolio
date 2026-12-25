@@ -1,0 +1,118 @@
+/*
+  RÔLE    : donner à chaque espace une mise en page qui exprime son sens.
+  REÇOIT  : les classes "champ-..." posées par scripts/afficher-sections.js.
+            La clé JSON "resultat" devient la classe "champ-resultat".
+  PRODUIT : six dispositions différentes pour une même structure HTML.
+*/
+.champs {
+  display: grid;
+  gap: var(--espace-large);
+}
+
+/* Le champ qui compte le plus dans chaque espace. */
+.champ-resultat dd,
+.champ-choix dd,
+.champ-renforcement dd,
+.champ-savoirFaire dd {
+  font-size: var(--taille-forte);
+  font-weight: 550;
+  line-height: 1.3;
+}
+
+/* --- Décisions : le choix retenu porte un trait épais --- */
+.champ-choix {
+  padding-left: var(--espace-moyen);
+  border-left: 6px solid var(--encre-petrole);
+}
+
+/* --- Échecs : une cassure réparée à l'or, d'après l'art japonais du kintsugi --- */
+[data-contenu="echecs"] .champs::before {
+  content: "";
+  height: 1.5rem;
+  background: var(--encre-ocre);
+  clip-path: polygon(0 40%, 18% 10%, 31% 62%, 52% 22%, 70% 80%, 86% 30%, 100% 55%,
+                     100% 72%, 86% 48%, 70% 100%, 52% 42%, 31% 84%, 18% 30%, 0 58%);
+}
+
+/* La cassure se place entre la cause et la correction. */
+.champ-erreur,
+.champ-cause {
+  order: -1;
+}
+
+/* --- Atelier : deux encres pleines, face à face --- */
+[data-contenu="atelier"] .champs {
+  gap: 0;
+}
+
+.champ-partHumaine,
+.champ-partIa {
+  padding: clamp(1.1rem, 3vw, 2rem);
+  color: var(--couleur-sur-encre);
+  /* Sur ces aplats, les champs à compléter reprennent la couleur du texte. */
+  --couleur-manque: var(--couleur-sur-encre);
+  --couleur-texte-discret: var(--couleur-sur-encre);
+}
+
+.champ-partHumaine { background: var(--encre-prune); }
+.champ-partIa { background: var(--encre-petrole); }
+
+[data-lumiere="uv"] .champ-partHumaine .a-completer,
+[data-lumiere="uv"] .champ-partIa .a-completer {
+  /* Une lueur sombre sur fond clair salirait le texte. */
+  text-shadow: none;
+}
+
+/* --- Boussole : deux phrases, dites en grand --- */
+.champ-jeDefends dd,
+.champ-jeNeDeleguePas dd {
+  max-width: none;
+  font-size: var(--taille-titre-espace);
+  font-weight: 560;
+  font-stretch: var(--largeur-titre);
+  line-height: 1.15;
+}
+
+.champ-jeNeDeleguePas {
+  padding-top: var(--espace-large);
+  border-top: 6px solid var(--encre-prune);
+}
+
+/* --- À partir d'une tablette --- */
+@media (min-width: 44rem) {
+  [data-contenu="preuves"] .champs,
+  [data-contenu="decisions"] .champs {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .champ-resultat {
+    grid-column: 1 / -1;
+  }
+
+  /* La cassure devient verticale : avant à gauche, après à droite. */
+  [data-contenu="echecs"] .champs {
+    grid-template-columns: 1fr 1.5rem 1fr;
+    grid-template-rows: auto auto;
+    grid-auto-flow: column;
+  }
+
+  [data-contenu="echecs"] .champs::before {
+    grid-row: 1 / 3;
+    width: 1.5rem;
+    height: auto;
+    clip-path: polygon(40% 0, 10% 18%, 62% 31%, 22% 52%, 80% 70%, 30% 86%, 55% 100%,
+                       72% 100%, 48% 86%, 100% 70%, 42% 52%, 84% 31%, 30% 18%, 58% 0);
+  }
+
+  [data-contenu="atelier"] .champs {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  [data-contenu="ancrage"] .champs {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .champ-savoirFaire {
+    grid-column: 1 / -1;
+  }
+}
