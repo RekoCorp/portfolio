@@ -1,14 +1,15 @@
 /*
   RÔLE    : toutes les valeurs réglables de l'apparence, au même endroit.
-  REÇOIT  : l'attribut data-lumiere, posé par scripts/changer-lumiere.js.
+  REÇOIT  : rien.
   PRODUIT : des variables utilisées par les autres feuilles de style.
 
-  IDÉE    : un papier de sécurité. À la lumière du jour, des encres fines sur un
-  papier vert pâle. Sous UV, un papier violet et des encres fluorescentes.
+  IDÉE    : une carte topographique imprimée : mer bleue, terres colorées,
+  courbes de niveau et sentier rouge.
+  Les couleurs du relief sont ailleurs : territoires dans
+  contenu/territoires.json, mer et sommets dans scripts/dessiner-relief.js.
 */
 
-/* Police hébergée ici : aucune demande à un tiers, donc aucun traceur.
-   Sa largeur est réglable : large pour les titres, normale pour le texte. */
+/* Police hébergée ici : aucune demande à un tiers, donc aucun traceur. */
 @font-face {
   font-family: "Archivo";
   src: url("../medias/polices/archivo.woff2") format("woff2");
@@ -17,67 +18,33 @@
   font-display: swap;
 }
 
-/* --- Lumière du jour --- */
 :root {
   color-scheme: light;
 
-  /* Garder un fort contraste entre le texte et les fonds. */
-  --couleur-fond: #e4ede8;
-  --couleur-papier: #f4f8f5;
-  --couleur-texte: #12293a;
-  --couleur-texte-discret: #3f5663;
-  --couleur-bordure: #a9beb5;
+  --couleur-mer: #5d9db5;
+  --couleur-papier: #fffdf8;
+  --couleur-encre: #17303f;
+  --couleur-encre-discrete: #4a606d;
+  --couleur-trait: #c9cfcc;
+  --couleur-sentier: #c8202f;
 
-  /* Les trois encres. Dans l'atelier : prune = humain, pétrole = IA. */
-  --encre-petrole: #0a5f66;
-  --encre-prune: #7a2561;
-  --encre-ocre: #9a5b08;
-
-  /* Texte posé sur un aplat d'encre. */
-  --couleur-sur-encre: #ffffff;
-
-  --couleur-manque: var(--encre-prune);
+  /* Une couleur par type d'étape. Toutes portent du texte blanc lisible. */
+  --etape-probleme: #17303f;
+  --etape-erreur: #b81d2b;
+  --etape-decision: #1b5c9e;
+  --etape-apprentissage: #2a6b3c;
+  --etape-resultat: #8a5200;
 
   --police-texte: "Archivo", system-ui, sans-serif;
-  --largeur-titre: 125%;
-
-  /* En "rem" : les tailles suivent le réglage choisi par le visiteur.
-     clamp(minimum, valeur souple, maximum) : du téléphone au grand écran. */
+  --largeur-titre: 118%;
   --taille-texte: 1.0625rem;
   --taille-petite: 0.9rem;
-  --taille-declaration: clamp(1.7rem, 1.05rem + 2.6vw, 3.5rem);
-  --taille-titre-espace: clamp(1.7rem, 1.2rem + 1.9vw, 2.75rem);
-  --taille-forte: clamp(1.3rem, 1.1rem + 0.9vw, 1.85rem);
 
   --espace-petit: 0.5rem;
   --espace-moyen: 1rem;
-  --espace-large: 2rem;
-  --espace-section: clamp(4rem, 10vw, 8rem);
-  --largeur-page: 80rem;
-  /* Sur grand écran, la marge grandit pour garder le contenu centré, pendant que
-     les fonds et le grand sceau vont jusqu'au bord. */
-  --marge-page: max(clamp(1.1rem, 4vw, 4rem), (100vw - var(--largeur-page)) / 2);
+  --espace-large: 1.75rem;
 
-  /* Une ligne trop longue fatigue l'oeil. */
-  --largeur-lecture: 38rem;
-  --hauteur-entete: 4rem;
-}
-
-/* --- Lumière UV --- */
-:root[data-lumiere="uv"] {
-  color-scheme: dark;
-
-  --couleur-fond: #1a1038;
-  --couleur-papier: #25184b;
-  --couleur-texte: #efeaff;
-  --couleur-texte-discret: #c0b4e6;
-  --couleur-bordure: #54428c;
-
-  --encre-petrole: #4fe6dc;
-  --encre-prune: #ff86d3;
-  --encre-ocre: #ffd95a;
-
-  --couleur-sur-encre: #1a1038;
-
-  --couleur-manque: var(--encre-ocre);
+  /* Taille minimale confortable sous un doigt. */
+  --cible-tactile: 44px;
+  --largeur-panneau: 27rem;
 }

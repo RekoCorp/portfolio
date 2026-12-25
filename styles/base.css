@@ -7,22 +7,25 @@
   box-sizing: border-box;
 }
 
-html {
-  /* Laisse la place de l'en-tête fixe quand on suit un lien du menu. */
-  scroll-padding-top: calc(var(--hauteur-entete) + var(--espace-moyen));
-  /* Empêche le téléphone d'agrandir le texte quand on le tourne. */
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
+/* Beaucoup d'éléments changent de "display" : sans cette règle, "hidden"
+   cesserait de les cacher. */
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
 }
 
 body {
-  margin: 0;
-  background: var(--couleur-fond);
-  color: var(--couleur-texte);
+  overflow: hidden;
+  background: var(--couleur-mer);
+  color: var(--couleur-encre);
   font-family: var(--police-texte);
   font-size: var(--taille-texte);
-  line-height: 1.55;
-  /* Une adresse web très longue ferait déborder la page sur mobile. */
+  line-height: 1.5;
   overflow-wrap: break-word;
 }
 
@@ -30,57 +33,62 @@ h1,
 h2,
 h3,
 p,
+ol,
 dl,
 dd {
   margin: 0;
+  padding: 0;
 }
 
-h1,
 h2,
 h3 {
   font-stretch: var(--largeur-titre);
-  line-height: 1.12;
+  line-height: 1.15;
   text-wrap: balance;
 }
 
-h1 {
-  font-size: var(--taille-declaration);
-  font-weight: 560;
-  letter-spacing: -0.02em;
-}
-
 h2 {
-  font-size: var(--taille-titre-espace);
-  font-weight: 640;
-  letter-spacing: -0.015em;
+  font-size: 1.5rem;
 }
 
 h3 {
-  font-size: var(--taille-forte);
-  font-weight: 600;
+  font-size: 1.2rem;
 }
 
 a {
   color: inherit;
-  text-decoration-color: var(--encre-petrole);
-  text-decoration-thickness: 2px;
   text-underline-offset: 0.2em;
 }
 
 /* Sans ce contour, on ne sait plus où l'on se trouve au clavier. */
 :focus-visible {
-  outline: 3px solid var(--encre-prune);
+  outline: 3px solid var(--couleur-encre);
   outline-offset: 3px;
 }
 
-/* La zone principale reçoit le focus par programme : un contour y serait inutile. */
-main:focus {
-  outline: none;
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* Un bouton ne rétrécit jamais plus que son texte. */
+  flex-shrink: 0;
+  min-width: var(--cible-tactile);
+  min-height: var(--cible-tactile);
+  padding-inline: 0.85rem;
+  border: 1.5px solid var(--couleur-encre);
+  border-radius: 6px;
+  background: var(--couleur-papier);
+  color: var(--couleur-encre);
+  font: inherit;
+  font-size: var(--taille-petite);
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
 }
 
-/* Le défilement animé peut donner la nausée : seulement si le visiteur l'accepte. */
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
+.bouton:hover,
+.bouton-principal {
+  background: var(--couleur-encre);
+  color: var(--couleur-papier);
 }

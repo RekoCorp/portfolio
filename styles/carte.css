@@ -1,0 +1,305 @@
+/*
+  RÔLE    : apparence de la carte : en-tête, repères, sentier, zoom.
+  REÇOIT  : les classes posées par scripts/afficher-reperes.js, et l'attribut
+            data-niveau de <body> : "monde", "territoire" ou "projet".
+  PRODUIT : ce qui est visible à chaque niveau de zoom.
+*/
+.scene,
+.relief,
+.traces,
+.reperes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.scene {
+  /* "clip" et non "hidden" : un repère hors écran ne fait pas glisser la scène. */
+  overflow: clip;
+  /* Les gestes du doigt sont gérés par scripts/suivre-gestes.js. */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.scene.est-tiree {
+  cursor: grabbing;
+}
+
+.relief {
+  display: block;
+}
+
+.traces,
+.reperes {
+  pointer-events: none;
+}
+
+/* --- En-tête --- */
+.entete {
+  position: fixed;
+  z-index: 3;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espace-moyen);
+  padding: calc(var(--espace-moyen) + env(safe-area-inset-top)) var(--espace-moyen) 0;
+  /* Laisse passer les gestes vers la carte, sauf sur les boutons. */
+  pointer-events: none;
+}
+
+.entete a,
+.entete button {
+  pointer-events: auto;
+}
+
+.nom {
+  text-shadow: 0 0 4px rgb(255 253 248 / 0.95), 0 0 9px rgb(255 253 248 / 0.8);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+h1 {
+  max-width: 15ch;
+  font-size: clamp(1.35rem, 0.9rem + 1.6vw, 2.3rem);
+  font-weight: 700;
+  font-stretch: var(--largeur-titre);
+  letter-spacing: -0.015em;
+  line-height: 1.08;
+}
+
+/* De près, la place revient au projet. */
+body:not([data-niveau="monde"]) h1 {
+  display: none;
+}
+
+/* --- Repères : placés par JavaScript, centrés sur leur point --- */
+.repere {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--couleur-encre);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  pointer-events: auto;
+  will-change: transform;
+}
+
+.repere-territoire {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: max-content;
+  max-width: 7.5rem;
+  min-height: var(--cible-tactile);
+  font-size: clamp(1rem, 0.9rem + 0.5vw, 1.35rem);
+  font-weight: 700;
+  font-stretch: 112%;
+  line-height: 1.1;
+  text-align: center;
+  /* Un halo clair, comme sur les cartes imprimées, pour lire sur le relief. */
+  text-shadow: 0 0 4px rgb(255 253 248 / 0.95), 0 0 9px rgb(255 253 248 / 0.8);
+}
+
+.repere-territoire small {
+  font-size: 0.85rem;
+  font-weight: 550;
+  font-stretch: 100%;
+}
+
+.repere-projet {
+  display: flex;
+  align-items: center;
+  min-height: var(--cible-tactile);
+  padding-inline: 0.85rem;
+  border: 2px solid var(--couleur-papier);
+  border-radius: 6px;
+  background: var(--couleur-sentier);
+  color: #ffffff;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* La tige qui plante le panneau au sommet. */
+.repere-projet::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: calc(50% - 1.5px);
+  width: 3px;
+  height: 18px;
+  background: var(--couleur-papier);
+}
+
+.repere-etape {
+  display: grid;
+  place-items: center;
+  width: var(--cible-tactile);
+  height: var(--cible-tactile);
+}
+
+.etape-numero {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--couleur-papier);
+  border-radius: 50%;
+  background: var(--couleur-etape);
+  color: #ffffff;
+  font-size: var(--taille-petite);
+  font-weight: 700;
+  transition: scale 0.2s;
+}
+
+.repere-etape[aria-current] .etape-numero {
+  scale: 1.35;
+}
+
+.etape-titre {
+  display: none;
+}
+
+[data-type="probleme"] { --couleur-etape: var(--etape-probleme); }
+[data-type="erreur"] { --couleur-etape: var(--etape-erreur); }
+[data-type="decision"] { --couleur-etape: var(--etape-decision); }
+[data-type="apprentissage"] { --couleur-etape: var(--etape-apprentissage); }
+[data-type="resultat"] { --couleur-etape: var(--etape-resultat); }
+
+/* Chaque niveau montre seulement ce qui lui est utile. */
+body:not([data-niveau="projet"]) .repere-etape,
+[data-niveau="projet"] .repere-territoire,
+[data-niveau="projet"] .repere-projet,
+[data-niveau="projet"] .trace-lien,
+body:not([data-niveau="projet"]) .trace-sentier {
+  display: none;
+}
+
+/* --- Tracés --- */
+.traces polyline {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Relie un projet à chacun des domaines qu'il croise. */
+.trace-lien {
+  stroke: var(--couleur-papier);
+  stroke-width: 3;
+  stroke-dasharray: 1 8;
+}
+
+.trace-sentier {
+  stroke: var(--couleur-sentier);
+  stroke-width: 3;
+  stroke-dasharray: 2 8;
+}
+
+.trace-sentier.est-parcouru {
+  stroke-width: 5;
+  stroke-dasharray: none;
+}
+
+/* --- Aide et zoom --- */
+.aide,
+.zoom {
+  position: fixed;
+  z-index: 2;
+  bottom: calc(var(--espace-moyen) + env(safe-area-inset-bottom));
+}
+
+.aide {
+  left: var(--espace-moyen);
+  max-width: 9.5rem;
+  font-weight: 600;
+  line-height: 1.3;
+  pointer-events: none;
+}
+
+.zoom {
+  right: var(--espace-moyen);
+  display: flex;
+  gap: var(--espace-petit);
+}
+
+body:not([data-niveau="monde"]) .aide {
+  display: none;
+}
+
+@media (max-width: 47.99rem) {
+  /* Sur téléphone, le panneau occupe le bas : les boutons montent à droite. */
+  body:not([data-niveau="monde"]) .zoom {
+    top: calc(4.75rem + env(safe-area-inset-top));
+    bottom: auto;
+    flex-direction: column;
+  }
+}
+
+@media (min-width: 48rem) {
+  .entete {
+    padding-inline: var(--espace-large);
+  }
+
+  .repere-territoire {
+    max-width: 9.5rem;
+  }
+
+  .aide {
+    left: var(--espace-large);
+    max-width: none;
+  }
+
+  .zoom {
+    right: var(--espace-large);
+  }
+
+  /* Le panneau occupe la droite : le zoom passe à gauche. */
+  body:not([data-niveau="monde"]) .zoom {
+    right: auto;
+    left: var(--espace-large);
+  }
+}
+
+@media (min-width: 64rem) {
+  /* Assez de place pour écrire les titres à côté du sentier. */
+  .etape-titre {
+    position: absolute;
+    left: calc(100% + 2px);
+    display: block;
+    width: max-content;
+    max-width: 11rem;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    background: var(--couleur-papier);
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: left;
+  }
+
+  .est-a-gauche .etape-titre {
+    right: calc(100% + 2px);
+    left: auto;
+  }
+}
+
+/* Petit téléphone, ou téléphone couché : la carte passe avant le titre. */
+@media (max-height: 40rem) {
+  h1,
+  .aide {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .etape-numero {
+    transition: none;
+  }
+}

@@ -1,0 +1,142 @@
+/*
+  RÔLE    : apparence du panneau de lecture, de la liste et des messages.
+  REÇOIT  : les classes posées par scripts/afficher-panneau.js et
+            scripts/afficher-liste.js.
+  PRODUIT : en bas sur téléphone, à droite sur ordinateur.
+*/
+.panneau {
+  position: fixed;
+  z-index: 4;
+  inset: auto 0 0;
+  /* La moitié haute reste à la carte. */
+  max-height: 48vh;
+  max-height: 48dvh;
+  padding: 1.15rem var(--espace-moyen) calc(var(--espace-moyen) + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* Presque opaque, jamais tout à fait : derrière un panneau opaque, Chrome peut
+     cesser de dessiner la mauvaise partie de la carte et laisser une zone noire. */
+  background: rgb(255 253 248 / 0.985);
+  border-top: 6px solid var(--couleur-etape, var(--couleur-sentier));
+}
+
+.panneau-haut {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--espace-moyen);
+}
+
+.panneau p,
+.panneau ol,
+.panneau dl {
+  margin-top: 0.7rem;
+}
+
+.etape-type {
+  color: var(--couleur-etape);
+  font-weight: 700;
+}
+
+.panneau .etape-type {
+  margin-top: 0;
+}
+
+.panneau-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-petit);
+  margin-top: var(--espace-moyen);
+}
+
+.sommaire {
+  list-style: none;
+}
+
+.sommaire a {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: var(--cible-tactile);
+  padding-block: 0.3rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.sommaire a:hover {
+  text-decoration: underline;
+}
+
+.parts {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.parts dt {
+  font-weight: 700;
+}
+
+/* --- Liste complète --- */
+.liste {
+  width: min(46rem, 100%);
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0 auto;
+  padding: var(--espace-moyen) clamp(1rem, 5vw, 3rem) 4rem;
+  border: 0;
+  background: var(--couleur-papier);
+  color: inherit;
+}
+
+.liste::backdrop {
+  background: rgb(23 48 63 / 0.6);
+}
+
+.liste h2 {
+  margin-top: 2.5rem;
+}
+
+.liste h3 {
+  margin-top: var(--espace-large);
+}
+
+.liste form {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.liste p,
+.liste li {
+  margin-top: 0.6rem;
+}
+
+.liste ol {
+  padding-left: 1.5rem;
+}
+
+/* --- Messages d'erreur --- */
+.message {
+  position: fixed;
+  z-index: 5;
+  top: 40%;
+  left: 50%;
+  width: min(26rem, 90vw);
+  padding: var(--espace-moyen);
+  translate: -50% 0;
+  border: 2px solid var(--etape-erreur);
+  background: var(--couleur-papier);
+}
+
+@media (min-width: 48rem) {
+  .panneau {
+    inset: 5rem var(--espace-large) auto auto;
+    width: var(--largeur-panneau);
+    max-height: calc(100vh - 6.5rem);
+    padding: 1.4rem 1.6rem 1.6rem;
+  }
+}

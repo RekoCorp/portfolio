@@ -2,8 +2,17 @@
 
 **Site en ligne : <https://rekocorp.github.io/portfolio/>**
 
-Un registre de preuves, de décisions et de responsabilités.
-HTML, CSS et JavaScript natifs : rien à installer, rien à compiler.
+Un monde à explorer. Chaque domaine est un territoire, chaque projet une
+montagne. On zoome, on ouvre un projet, puis on gravit ses étapes : le problème,
+les erreurs, les décisions et ce qui a été appris.
+
+HTML, CSS, JavaScript et WebGL natifs : rien à installer, rien à compiler.
+
+## Ajouter un projet
+
+Un seul fichier à modifier : `contenu/projets.json`. La montagne, sa place, sa
+hauteur et son sentier se créent seuls. Modèle dans le
+[guide de modification](documentation/guide-modification.md).
 
 ## Voir la page sur votre ordinateur
 
@@ -15,25 +24,23 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Sous Windows, remplacez `python3` par `python`.
 Ouvrez ensuite <http://127.0.0.1:8000>. Pour arrêter : `Ctrl + C`.
-
-Un double-clic sur `index.html` ne suffit pas : par sécurité, les navigateurs
-empêchent alors la page de charger ses scripts et ses contenus.
+Un double-clic sur `index.html` ne suffit pas : les navigateurs bloquent alors
+le chargement des scripts et des contenus.
 
 ## Où modifier quoi
 
 | Je veux changer... | J'ouvre... |
 |---|---|
-| Une preuve, une décision, un échec, une valeur... | `contenu/` : un fichier par espace |
-| Mon nom, ma déclaration, mon contact | `index.html` |
-| Une couleur, une taille, un espacement | `styles/variables.css` |
-| L'apparence du menu, des sceaux ou des cartes | `styles/composants.css` |
-| La mise en page propre à un espace | `styles/espaces.css` |
-| Les champs affichés dans une carte | `scripts/afficher-sections.js` |
+| Un projet ou ses étapes | `contenu/projets.json` |
+| Un domaine, sa couleur | `contenu/territoires.json` |
+| Le nom, la phrase d'accueil, le contact | `index.html` |
+| Une couleur de l'interface | `styles/variables.css` |
+| La forme du monde | `scripts/calculer-relief.js` |
 
 ## Publier
 
-Tout ce qui arrive sur la branche `main` est publié par GitHub Pages en quelques
-minutes. Essayez donc vos changements sur votre ordinateur avant.
+Tout ce qui arrive sur la branche `main` est publié en une minute environ.
+Essayez donc vos changements sur votre ordinateur avant.
 
 ## Aller plus loin
 
@@ -43,6 +50,6 @@ minutes. Essayez donc vos changements sur votre ordinateur avant.
 
 ## Deux règles
 
-1. **Vérité.** Rien d'inventé. Ce qui manque reste écrit `[À COMPLÉTER : ...]`.
+1. **Vérité.** Rien d'inventé. Un domaine sans projet reste « à explorer ».
 2. **Vie privée.** Ce dépôt est public, historique compris. N'y mettez aucun
-   mot de passe, aucune donnée privée, aucune information d'un client sans son accord.
+   mot de passe, aucune donnée privée, aucun plan ou détail d'un employeur.

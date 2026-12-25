@@ -1,0 +1,105 @@
+[
+  {
+    "id": "portfolio",
+    "nom": "Ce portfolio",
+    "resume": "Remplacer la page qui défile par un monde à explorer.",
+    "territoires": [
+      "numerique",
+      "creation"
+    ],
+    "lien": "https://github.com/RekoCorp/portfolio",
+    "partHumaine": "L'idée de la carte, la direction et les refus.",
+    "partIa": "Le code, le dessin du relief et les tests.",
+    "etapes": [
+      {
+        "type": "probleme",
+        "titre": "Un portfolio classique ne parle pas",
+        "texte": "Une page qui défile aligne des titres et des diplômes. Elle ne montre ni les obstacles, ni ce qu'on en a tiré."
+      },
+      {
+        "type": "decision",
+        "titre": "Ne rien inventer",
+        "texte": "Aucun faux client, aucun faux chiffre. Un territoire sans projet reste vide, et la carte le dit."
+      },
+      {
+        "type": "erreur",
+        "titre": "Le site répondait « 404 »",
+        "texte": "Le code était dans le dépôt, mais rien ne le publiait. Un fichier de publication automatique a réglé le problème."
+      },
+      {
+        "type": "erreur",
+        "titre": "Une adresse trop longue cassait l'affichage",
+        "texte": "La page vide semblait parfaite sur téléphone. Remplie, elle débordait de l'écran. Le défaut est apparu en testant avec de longs textes."
+      },
+      {
+        "type": "decision",
+        "titre": "Tout recommencer",
+        "texte": "La première version était soignée, mais classique et peu parlante. Elle a été remplacée par cette carte."
+      },
+      {
+        "type": "apprentissage",
+        "titre": "Diriger l'IA, c'est aussi refuser",
+        "texte": "L'IA a vite produit un résultat propre. C'est un refus humain qui a donné la bonne direction."
+      },
+      {
+        "type": "resultat",
+        "titre": "Un monde qui grandit avec les projets",
+        "texte": "Chaque nouveau projet fait naître une montagne. Plus il compte d'étapes, plus elle est haute."
+      }
+    ]
+  },
+  {
+    "id": "investment-dashboard",
+    "nom": "Tableau de bord",
+    "resume": "Suivre l'économie mondiale avec des données publiques, relevées et vérifiées automatiquement.",
+    "territoires": [
+      "numerique",
+      "economie"
+    ],
+    "lien": "https://rekocorp.github.io/investment-dashboard/",
+    "partHumaine": "La direction, les priorités, les audits demandés et les choix de ce qu'il faut retirer.",
+    "partIa": "Le code, les relevés et les contrôles automatiques.",
+    "etapes": [
+      {
+        "type": "probleme",
+        "titre": "Des données gratuites, mais fragiles",
+        "texte": "Les sources publiques tombent en panne, changent de format ou se contredisent. Un chiffre faux ressemble à un chiffre juste."
+      },
+      {
+        "type": "erreur",
+        "titre": "Les tests passaient, le réel cassait",
+        "texte": "Le premier relevé sur GitHub a révélé ce que les simulations cachaient : sources injoignables, séries arrêtées et fausses alertes."
+      },
+      {
+        "type": "decision",
+        "titre": "Prévoir des sources de secours",
+        "texte": "Quand la source principale ne répond plus, une autre prend le relais. Elle doit d'abord concorder avec la première."
+      },
+      {
+        "type": "erreur",
+        "titre": "Le taux du Brésil était faux",
+        "texte": "La série choisie donnait environ 9 %, alors que le marché était à 14 ou 15 %. Elle portait le bon nom, mais ne mesurait pas la bonne chose."
+      },
+      {
+        "type": "decision",
+        "titre": "Retirer plutôt que deviner",
+        "texte": "Le Brésil, l'Indonésie et l'immobilier ont été retirés, faute de données gratuites assez fiables ou assez récentes."
+      },
+      {
+        "type": "erreur",
+        "titre": "Quatre voyants restaient toujours verts",
+        "texte": "Leur couleur était écrite en dur dans le code. Ils annonçaient « fiable » même en cas de panne."
+      },
+      {
+        "type": "apprentissage",
+        "titre": "Chaque erreur doit devenir un contrôle",
+        "texte": "Corriger ne suffit pas. Un test interdit maintenant les voyants verts écrits en dur, et tout écart bloque la publication."
+      },
+      {
+        "type": "resultat",
+        "titre": "Quatre relevés par jour, en ligne",
+        "texte": "Le tableau se met à jour seul et signale lui-même les données à vérifier ou retirées."
+      }
+    ]
+  }
+]

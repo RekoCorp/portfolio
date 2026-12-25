@@ -2,64 +2,59 @@
 
 Après chaque changement, rechargez la page et regardez le résultat.
 
-## Ajouter une preuve
+## Ajouter un projet
 
-Ouvrez `contenu/preuves.json`. Copiez un bloc `{ ... }` et collez-le à la suite,
-avec une virgule **entre** les blocs, jamais après le dernier :
+Dans `contenu/projets.json`, ajoutez ce bloc avant le `]` final. Mettez une
+virgule **entre** les projets, jamais après le dernier.
 
 ```json
-[
-  { "titre": "Premier projet", "probleme": "..." },
-  { "titre": "Deuxième projet", "probleme": "..." }
-]
+{
+  "id": "mon-projet",
+  "nom": "Nom court",
+  "resume": "Une phrase qui dit à quoi sert le projet.",
+  "territoires": ["numerique", "materiel"],
+  "lien": "https://...",
+  "partHumaine": "Ce que j'ai décidé, vérifié ou fabriqué.",
+  "partIa": "Ce que l'IA a produit.",
+  "etapes": [
+    { "type": "probleme", "titre": "...", "texte": "..." },
+    { "type": "erreur", "titre": "...", "texte": "..." },
+    { "type": "apprentissage", "titre": "...", "texte": "..." },
+    { "type": "resultat", "titre": "...", "texte": "..." }
+  ]
+}
 ```
 
-Gardez toutes les clés du modèle. Le geste est le même pour les autres espaces.
+- `id` : sans espace ni accent. Il apparaît dans l'adresse de la page.
+- `nom` : deux ou trois mots, car il s'affiche sur la montagne.
+- `territoires` : un ou plusieurs `id` de `territoires.json`.
+- `lien`, `partHumaine`, `partIa` : facultatifs.
+- `type` : `probleme`, `erreur`, `decision`, `apprentissage` ou `resultat`.
+- Entre cinq et neuf étapes : assez pour raconter, assez peu pour être lu.
 
-- Pour écrire un guillemet dans un texte, utilisez `«  »` ou `\"`.
-- Le lien devient cliquable s'il commence par `https://` ou `http://`.
-- JSON n'accepte pas les commentaires : les explications sont dans ce guide.
+Pour écrire un guillemet dans un texte, utilisez `« »` ou `\"`.
 
-## Changer la déclaration, le nom ou le contact
+## Retirer un projet
 
-Dans `index.html`, cherchez `a-completer`. Remplacez **toute la balise** par votre texte :
+Supprimez son bloc `{ ... }` et la virgule en trop.
 
-```html
-Avant : Je réponds de <span class="a-completer">tel&nbsp;résultat</span>
-Après : Je réponds de la fiabilité des machines
-```
+## Ajouter ou changer un territoire
 
-Le nom et la déclaration figurent aussi dans les données pour les machines
-(`application/ld+json`, en haut du fichier). Gardez les deux identiques.
+Dans `contenu/territoires.json`. La couleur s'écrit `#6f9fd8` : un `#` et six
+caractères. Deux territoires voisins dans le fichier sont voisins sur la carte.
 
-## Passer du spécimen au vrai portfolio
+## Changer le nom, la phrase d'accueil ou le contact
 
-1. Remplissez tous les champs. La mention « Spécimen » disparaît d'elle-même.
-2. Dans `index.html`, supprimez la ligne `<meta name="robots" content="noindex">`.
-   Elle demande aux moteurs de recherche d'ignorer la page.
+Dans `index.html`. Le nom y figure dans `<title>` et dans `class="nom"`.
 
-## Changer une couleur
+## Être visible dans les moteurs de recherche
 
-Modifiez la valeur dans `styles/variables.css`, pour le jour **et** pour l'UV. Vérifiez que le texte reste
-facile à lire sur son fond.
-
-## Ajouter un champ à une carte
-
-1. Ajoutez la clé et son libellé dans `champsParSection`
-   (`scripts/afficher-sections.js`).
-2. Ajoutez la même clé dans chaque élément du fichier JSON.
-
-## Ajouter un espace
-
-1. Créez `contenu/nom.json`.
-2. Ajoutez `nom` à `champsParSection`.
-3. Dans `index.html`, copiez une section et remplacez son `id`, son titre et
-   son `data-contenu`. Ajoutez le lien dans le menu.
+Dans `index.html`, supprimez la ligne `<meta name="robots" content="noindex">`.
 
 ## Enregistrer avec Git
 
 ```
-git add contenu/preuves.json
-git commit -m "Ajoute la preuve : nom du projet"
+git add contenu/projets.json
+git commit -m "Ajoute le projet : nom"
 git push
 ```

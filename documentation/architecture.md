@@ -2,79 +2,75 @@
 
 ## L'idée
 
-Trois questions, trois dossiers :
-
 - **Ce que je dis** : `contenu/`
 - **À quoi cela ressemble** : `styles/`
 - **Comment cela fonctionne** : `scripts/`
 
-On peut donc changer un texte sans toucher au code, et une couleur sans toucher
-aux textes.
-
 ## Trajet des données
 
 ```
-index.html                    déclare une zone data-contenu="preuves"
+contenu/projets.json + contenu/territoires.json
    ↓
-scripts/principal.js          trouve chaque zone et lance son remplissage
+scripts/charger-contenu.js     lit les fichiers
    ↓
-scripts/charger-contenu.js    lit contenu/preuves.json et vérifie sa forme
+scripts/verifier-contenu.js    signale les oublis en français
    ↓
-scripts/preparer-pieces.js    repère ce qui manque, calcule l'empreinte
+scripts/placer-monde.js        choisit la place de chaque lieu
    ↓
-scripts/afficher-sections.js  crée une carte et son sceau par pièce
+scripts/calculer-relief.js     donne l'altitude de chaque point
    ↓
-scripts/afficher-registre.js  dessine le grand sceau, les frises et le bilan
+scripts/dessiner-relief.js     dessine le relief (carte graphique)
+scripts/afficher-reperes.js    pose les noms, les étapes et le sentier
+scripts/afficher-panneau.js    raconte le lieu ouvert
 ```
+
+`scripts/principal.js` enchaîne ces étapes. Ensuite, **l'adresse de la page
+décide de ce qui est ouvert** : `#/projet/portfolio/3` montre la troisième étape
+du projet « portfolio ». Le bouton « retour » fonctionne donc, et chaque lieu a
+son lien à partager.
 
 ## Rôle de chaque fichier
 
 | Fichier | Rôle |
 |---|---|
-| `index.html` | Squelette, déclaration, contact, données pour les machines |
-| `contenu/preuves.json` | Problème, action, résultat, utilisateur, lien |
-| `contenu/decisions.json` | Options, choix, risque accepté, conséquence |
-| `contenu/echecs.json` | Erreur, cause, correction, renforcement |
-| `contenu/atelier.json` | Part de l'humain et part de l'IA par projet |
-| `contenu/ancrage.json` | Savoir-faire, culture, lieu, transmission |
-| `contenu/boussole.json` | Ce que je défends, ce que je ne délègue pas |
-| `styles/variables.css` | Valeurs réglables : couleurs, tailles, espacements |
-| `styles/base.css` | Règles générales de la page |
-| `styles/composants.css` | En-tête, menu, sceaux, cartes, messages |
-| `styles/espaces.css` | Mise en page propre à chaque espace |
-| `scripts/principal.js` | Point d'entrée |
-| `scripts/charger-contenu.js` | Lecture et vérification des fichiers JSON |
-| `scripts/preparer-pieces.js` | Champs manquants, empreinte de chaque pièce |
-| `scripts/calculer-empreinte.js` | Calcul SHA-256 |
-| `scripts/afficher-sections.js` | Création des cartes et liste des champs |
-| `scripts/afficher-registre.js` | Grand sceau, frises, nombre de pièces scellées |
-| `scripts/graver-motifs.js` | Mathématiques des dessins |
-| `scripts/changer-lumiere.js` | Passage du jour à l'UV |
-| `scripts/suivre-visiteur.js` | Menu actif, sceau qui suit la souris |
-| `medias/` | Images, documents, police Archivo et sa licence |
+| `index.html` | Squelette, nom, phrase d'accueil, contact |
+| `contenu/projets.json` | Les projets et leurs étapes |
+| `contenu/territoires.json` | Les domaines et leurs couleurs |
+| `styles/variables.css` | Valeurs réglables de l'interface |
+| `styles/base.css` | Règles générales, boutons |
+| `styles/carte.css` | En-tête, repères, sentier, zoom |
+| `styles/panneau.css` | Panneau de lecture, liste, messages |
+| `scripts/principal.js` | Point d'entrée, adresse de la page |
+| `scripts/charger-contenu.js` | Lecture des fichiers JSON |
+| `scripts/verifier-contenu.js` | Recherche des oublis |
+| `scripts/placer-monde.js` | Position des territoires et des montagnes |
+| `scripts/calculer-relief.js` | Altitude, côtes et montagnes |
+| `scripts/dessiner-relief.js` | Dessin WebGL : couleurs, ombres, courbes de niveau |
+| `scripts/camera.js` | Point de vue, zoom, vols |
+| `scripts/suivre-gestes.js` | Doigts, souris, molette |
+| `scripts/afficher-reperes.js` | Noms, étapes, sentier |
+| `scripts/afficher-panneau.js` | Texte du lieu ouvert |
+| `scripts/afficher-liste.js` | Version texte, bouton « Tout lire » |
+| `scripts/creer-element.js` | Fabrication sûre des éléments HTML |
+| `medias/polices/` | Police Archivo et sa licence |
 | `.nojekyll` | Demande à GitHub de publier les fichiers tels quels |
-| `.github/workflows/publier.yml` | Publication automatique à chaque changement de `main` |
+| `.github/workflows/publier.yml` | Publication automatique de `main` |
 
-## Les sceaux
+## Ce que la carte veut dire
 
-1. Le texte exact d'une pièce est résumé en une empreinte de 64 caractères.
-2. Les nombres de cette empreinte règlent le dessin : pétales, ondulations, angle.
-3. Le même texte redonne toujours le même sceau. Une virgule changée en donne un autre.
-
-Un sceau **révèle une modification**. Il ne prouve ni que le texte est vrai, ni qui
-l'a écrit. L'historique Git, lui, garde la date de chaque changement.
-
-Une pièce qui contient `[À COMPLÉTER` n'est pas scellée. Tant qu'il reste un champ
-à compléter, la page porte la mention « Spécimen ».
+| Sur la carte | Sens |
+|---|---|
+| Territoire coloré | Un domaine où il y a au moins un projet |
+| Territoire pâle, « à explorer » | Un domaine sans projet |
+| Montagne entre deux territoires | Un projet qui croise ces domaines |
+| Hauteur de la montagne | Nombre d'étapes racontées |
+| Sentier rouge | L'histoire du projet, du problème au résultat |
 
 ## Quand quelque chose casse
 
 | Situation | Ce que montre la page |
 |---|---|
-| Fichier JSON absent | « Fichier introuvable », avec son nom |
-| Virgule ou guillemet oublié | « mal écrit », avec le nom du fichier |
-| Champ oublié ou vide | `[À COMPLÉTER : champ ... absent ou vide]` |
-| JavaScript inactif, ou double-clic sur `index.html` | Déclaration et contact lisibles, lien vers les données ailleurs |
-| Navigateur sans calcul d'empreinte | Contenu affiché, sans gravure |
-
-Une section en panne n'empêche jamais les autres de s'afficher.
+| Fichier JSON absent ou mal écrit | Un message avec le nom du fichier |
+| Champ oublié, type inconnu | Un message avec le nom du projet |
+| Appareil sans WebGL2 | La liste complète des projets, en texte |
+| JavaScript inactif | Un lien vers les données brutes |

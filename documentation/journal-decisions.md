@@ -54,6 +54,28 @@ ajoute une nouvelle qui la remplace.
 - **Prix accepté :** dépendance à GitHub. Les fichiers restent natifs, donc
   déplaçables chez n'importe quel hébergeur.
 
+## 9. Un monde à explorer remplace la page qui défile
+
+- **Raison :** la première version était classique et peu parlante. Une carte
+  montre d'un coup d'oeil les domaines, leurs croisements et ce qui reste à explorer.
+- **Remplace :** les décisions 3 (en partie), 5, 6 et 7. Les sceaux, la lumière
+  UV et les sept espaces ont disparu. L'historique Git les conserve.
+- **Prix accepté :** le code du relief est plus difficile à lire que le reste.
+  Il est isolé dans `dessiner-relief.js` et `calculer-relief.js`.
+
+## 10. WebGL sans bibliothèque
+
+- **Raison :** aucune dépendance à mettre à jour, page légère.
+- **Prix accepté :** un appareil sans WebGL2 voit la liste en texte.
+- **À revoir si :** la carte doit accueillir des objets 3D complexes.
+
+## 11. Aucune coordonnée écrite à la main
+
+- **Raison :** ajouter un projet ne demande que du texte.
+- **Prix accepté :** ajouter un projet peut déplacer un peu ses voisins.
+- **À revoir si :** la carte dépasse une quinzaine de projets. Les noms seront
+  alors trop serrés sur téléphone.
+
 ## Modèle
 
 ```
