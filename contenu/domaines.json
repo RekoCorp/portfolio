@@ -1,7 +1,7 @@
 [
   {
     "id": "technologie",
-    "nom": "Technologie",
+    "nom": "IA et technologie",
     "couleur": "#5f97dc",
     "familles": [
       {"id": "ia", "nom": "IA", "domaines": ["modèles", "agents", "langage", "vision", "IA locale", "évaluation"]},

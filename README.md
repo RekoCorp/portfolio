@@ -2,7 +2,7 @@
 
 **Site en ligne : <https://rekocorp.github.io/portfolio/>**
 
-Une grande carte de tous les domaines, avec la technologie au centre. Plus on
+Une grande carte de tous les domaines, avec l'IA au cœur. Plus on
 zoome, plus elle se découpe : continents, familles, domaines. Chaque projet est
 une montagne. On l'ouvre, et ses points essentiels apparaissent : le problème,
 les erreurs, les décisions et ce qui a été appris.
@@ -34,6 +34,7 @@ le chargement des scripts et des contenus.
 |---|---|
 | Un projet ou ses étapes | `contenu/projets.json` |
 | Un domaine, une famille, une couleur | `contenu/domaines.json` |
+| Ma vision, mes principes | `contenu/boussole.json` |
 | Le nom, la phrase d'accueil, le contact | `index.html` |
 | Une couleur de l'interface | `styles/variables.css` |
 | La forme du monde | `scripts/calculer-relief.js` |

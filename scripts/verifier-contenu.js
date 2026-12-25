@@ -5,6 +5,7 @@
 */
 
 import { nomsDesTypes } from "./creer-element.js";
+import { ID_DU_COEUR } from "./placer-monde.js";
 
 export function trouverProblemes(continents, projets) {
   const familles = continents.flatMap((continent) => continent.familles ?? []);
@@ -38,13 +39,16 @@ function verifierProjet(projet, rang, familles, projets) {
   const signaler = (texte) => problemes.push(`Projet « ${projet.nom ?? rang + 1} » : ${texte}`);
   const existe = (liste, id) => liste.some((element) => element.id === id);
 
-  for (const cle of ["id", "nom", "resume"]) {
+  for (const cle of ["id", "nom", "question"]) {
     if (!projet[cle]) {
       signaler(`il manque « ${cle} ».`);
     }
   }
   if (!projet.familles?.length) {
     signaler("il faut au moins une famille.");
+  }
+  if (projet.familles?.includes(ID_DU_COEUR)) {
+    signaler("l'IA est déjà le cœur de chaque projet : retirez-la de « familles ».");
   }
   for (const id of projet.familles ?? []) {
     if (!existe(familles, id)) {

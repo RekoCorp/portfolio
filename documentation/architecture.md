@@ -50,6 +50,8 @@ son lien à partager.
 | `scripts/suivre-gestes.js` | Doigts, souris, molette |
 | `scripts/afficher-reperes.js` | Noms, étapes, sentier |
 | `scripts/afficher-panneau.js` | Texte du lieu ouvert |
+| `contenu/boussole.json` | Ma vision : rôles, leviers, apprentissage |
+| `scripts/afficher-boussole.js` | Fenêtre « Ma boussole » |
 | `scripts/afficher-liste.js` | Version texte, bouton « Tout lire » |
 | `scripts/creer-element.js` | Fabrication sûre des éléments HTML |
 | `medias/polices/` | Police Archivo et sa licence |
@@ -64,6 +66,8 @@ son lien à partager.
 | Familles | 87 familles | `#/famille/ia` |
 | Domaines | 378 domaines | (pas d'adresse) |
 
+Un croisement a aussi son adresse : `#/croisement/bois/nutrition`.
+
 `scripts/afficher-reperes.js` choisit le niveau selon le grossissement et le note
 dans `data-detail`. `styles/carte.css` montre ou cache les noms correspondants.
 
@@ -71,8 +75,11 @@ dans `data-detail`. `styles/carte.css` montre ou cache les noms correspondants.
 
 | Sur la carte | Sens |
 |---|---|
-| Continent central | La technologie, reliée à tous les autres |
+| Continent central | L'IA et la technologie. L'IA est le cœur, reliée à tout |
+| Trait blanc | Le lien entre l'IA et un projet |
 | Montagne | Un projet, dans sa famille principale |
+| Étiquette blanche en pointillés | Un projet à venir |
+| Triangle rouge | Un croisement : l'IA et deux familles tirées au hasard |
 | Hauteur de la montagne | Nombre d'étapes racontées |
 | Pointillés blancs épais | Les autres familles que le projet croise |
 | Flèche rouge | Un projet qui en a fait naître un autre |

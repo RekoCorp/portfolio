@@ -1,6 +1,6 @@
 /*
   RÔLE    : raconter le lieu ouvert dans le panneau de lecture.
-  REÇOIT  : un continent, une famille, un projet ou une étape.
+  REÇOIT  : un continent, une famille, un croisement, un projet ou une étape.
   PRODUIT : le contenu du panneau et la place qu'il occupe à l'écran.
 
   Le panneau reste court : l'essentiel, rien de plus.
@@ -29,6 +29,23 @@ export function raconterFamille(famille, continent) {
         creerElement("a", { class: "bouton bouton-principal", href: `#/projet/${projet.id}` }, projet.nom))));
 }
 
+// Deux domaines tirés au hasard, reliés par l'IA : de quoi lancer une idée.
+export function raconterCroisement(familles, adresseSuivante) {
+  remplir({}, creerHaut(creerElement("h2", {}, "Et si on croisait..."), "#/"),
+    ecrireTrio(familles),
+    creerElement("p", {}, "Quel problème réel ces domaines pourraient-ils résoudre ensemble, et pour qui ?"),
+    creerElement("div", { class: "panneau-actions" },
+      creerElement("a", { class: "bouton bouton-principal", href: adresseSuivante }, "Autre croisement")));
+}
+
+// L'IA est toujours là : on l'affiche comme le cœur, pas comme un domaine de plus.
+function ecrireTrio(familles) {
+  return creerElement("p", { class: "trio" },
+    creerElement("span", { class: "trio-coeur" }, "IA"),
+    ...familles.flatMap((famille) => [
+      " × ", creerElement("a", { href: `#/famille/${famille.id}` }, famille.nom)]));
+}
+
 export function raconterProjet(projet, tousLesProjets) {
   const actions = creerElement("div", { class: "panneau-actions" },
     creerElement("a", { class: "bouton bouton-principal", href: `#/projet/${projet.id}/1` }, "Suivre le sentier"));
@@ -42,11 +59,23 @@ export function raconterProjet(projet, tousLesProjets) {
         creerElement("span", { class: "etape-numero", "aria-hidden": "true" }, String(rang + 1)),
         etape.titre))));
 
-  const familles = enPhrase(projet.familles.map((famille) => famille.nom));
   remplir({}, creerHaut(creerElement("h2", {}, projet.nom), "#/"),
-    creerElement("p", {}, projet.resume),
-    creerElement("p", { class: "discret" }, projet.date ? `${projet.date}. ${familles}` : familles),
-    actions, sommaire, ...raconterEvolution(projet, tousLesProjets));
+    creerElement("p", { class: "question" }, projet.question),
+    ecrireTrio(projet.familles),
+    creerElement("p", { class: "discret" }, projet.aVenir ? "Projet à venir" : projet.date ?? ""),
+    actions, sommaire, ecrireOrchestration(projet), ...raconterEvolution(projet, tousLesProjets));
+}
+
+// Qui a décidé, qui a exécuté, avec quoi, et ce que cela change.
+export function ecrireOrchestration(projet) {
+  const lignes = [
+    ["J'ai dirigé", projet.orchestration],
+    ["La machine a exécuté", projet.execution],
+    ["Avec quoi", projet.outils],
+    ["Ce que ça change", projet.effet],
+  ].filter(([, texte]) => texte);
+  return creerElement("dl", { class: "orchestration" }, ...lignes.map(([titre, texte]) =>
+    creerElement("div", {}, creerElement("dt", {}, titre), creerElement("dd", {}, texte))));
 }
 
 // D'où vient ce projet, et ce qu'il a fait naître.
@@ -88,14 +117,18 @@ export function raconterEtape(projet, numero) {
     creerElement("p", {}, etape.texte), actions);
 }
 
+// La place prise à droite, en bas et en haut de la carte, en pixels.
 export function mesurerPanneau() {
   if (panneau.hidden) {
-    return { largeur: 0, hauteur: 0 };
+    return { largeur: 0, hauteur: 0, haut: 0 };
   }
   const surLeCote = matchMedia("(min-width: 48rem)").matches;
-  return surLeCote
-    ? { largeur: innerWidth - panneau.offsetLeft, hauteur: 0 }
-    : { largeur: 0, hauteur: panneau.offsetHeight };
+  if (surLeCote) {
+    return { largeur: innerWidth - panneau.offsetLeft, hauteur: 0, haut: 0 };
+  }
+  document.body.style.setProperty("--hauteur-panneau", `${panneau.offsetHeight}px`);
+  const hauteurDesBoutons = 56; // La même en haut et au-dessus du panneau.
+  return { largeur: 0, hauteur: panneau.offsetHeight + hauteurDesBoutons, haut: hauteurDesBoutons };
 }
 
 // ["web", "tests"] devient "Web, tests."

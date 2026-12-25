@@ -103,6 +103,30 @@ ajoute une nouvelle qui la remplace.
 - **Raison :** montrer une évolution, pas une collection.
 - **Prix accepté :** le lien `vientDe` doit être vrai et expliqué par `apport`.
 
+## 16. L'IA au cœur, pas comme un domaine
+
+- **Raison :** elle relie les autres domaines. Un projet la croise avec un domaine
+  (duo) ou deux (trio).
+- **Remplace :** la décision 13 sur ce point : le centre est l'IA, entourée des
+  autres technologies.
+
+## 17. Montrer qui dirige et qui exécute
+
+- **Raison :** la valeur humaine est dans le choix, le jugement et la
+  responsabilité. Chaque projet dit donc ce que j'ai dirigé et ce que la machine
+  a exécuté.
+- **Prix accepté :** ces phrases doivent rester vraies et précises.
+
+## 18. La vision séparée de la carte
+
+- **Raison :** la carte montre des faits, « Ma boussole » explique le sens. Les
+  mélanger alourdirait les deux.
+
+## 19. Le bouton « Croiser »
+
+- **Raison :** relier des idées éloignées est un entraînement. Le hasard propose,
+  l'humain juge si un vrai problème s'y cache.
+
 ## Modèle
 
 ```

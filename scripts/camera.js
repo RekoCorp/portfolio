@@ -16,12 +16,12 @@ export function creerCamera(scene, limites, quandElleBouge) {
   const etat = { x: 0, z: 0, distance: 5, decalageX: 0, decalageY: 0 };
   let volEnCours = null;
 
-  const distanceDuMonde = () => distancePour(limites.demiLargeur, limites.demiHauteur, { largeur: 0, hauteur: 0 });
+  const distanceDuMonde = () => distancePour(limites.demiLargeur, limites.demiHauteur, { largeur: 0, hauteur: 0, haut: 0 });
 
   // Distance nécessaire pour voir une zone entière à côté du panneau.
   function distancePour(demiLargeur, demiHauteur, panneau) {
     const largeurLibre = scene.clientWidth - panneau.largeur;
-    const hauteurLibre = scene.clientHeight - panneau.hauteur;
+    const hauteurLibre = scene.clientHeight - panneau.hauteur - panneau.haut;
     const uneUnite = DEMI_OUVERTURE / scene.clientHeight;
     return Math.max(demiLargeur / (uneUnite * largeurLibre), demiHauteur / (uneUnite * hauteurLibre));
   }

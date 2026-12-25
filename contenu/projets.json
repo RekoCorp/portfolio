@@ -2,14 +2,17 @@
   {
     "id": "investment-dashboard",
     "nom": "Tableau de bord",
-    "resume": "Suivre l'économie mondiale avec des données publiques, relevées et vérifiées automatiquement.",
+    "question": "Comment comprendre l'économie mondiale sans se fier à un chiffre faux ?",
     "date": "Décembre 2026",
     "familles": [
-      "donnees",
-      "automatisation",
-      "macroeconomie"
+      "macroeconomie",
+      "investissement"
     ],
     "lien": "https://rekocorp.github.io/investment-dashboard/",
+    "orchestration": "J'ai fixé le but et les priorités, demandé les audits et choisi ce qu'il fallait retirer.",
+    "execution": "Elle a écrit le code. Elle relève les données et lance les contrôles.",
+    "outils": "Claude, Python, GitHub et des sources publiques.",
+    "effet": "Quatre relevés vérifiés par jour, sans travail manuel.",
     "etapes": [
       {
         "type": "probleme",
@@ -56,11 +59,10 @@
   {
     "id": "portfolio",
     "nom": "Ce portfolio",
-    "resume": "Une carte de tous les domaines, où les projets se répondent.",
+    "question": "Comment montrer ce que je sais faire sans aligner des diplômes ?",
     "date": "Décembre 2026",
     "familles": [
-      "logiciel",
-      "ia"
+      "image"
     ],
     "lien": "https://github.com/RekoCorp/portfolio",
     "vientDe": [
@@ -69,6 +71,10 @@
         "apport": "La même leçon a resservi : tester avec du contenu réel, pas seulement avec une page vide."
       }
     ],
+    "orchestration": "J'ai refusé la première version, imposé la carte et placé l'IA au centre.",
+    "execution": "Elle a écrit le code, dessiné le relief et lancé les tests.",
+    "outils": "Claude, GitHub et WebGL.",
+    "effet": "Ajouter un projet demande un texte, pas une ligne de code.",
     "etapes": [
       {
         "type": "probleme",
@@ -102,13 +108,35 @@
       },
       {
         "type": "decision",
-        "titre": "Montrer tous les domaines",
-        "texte": "La première carte ne montrait que quelques domaines choisis. Tous y figurent maintenant, avec la technologie au centre."
+        "titre": "Mettre l'IA au cœur",
+        "texte": "L'IA n'est pas un domaine parmi d'autres : elle relie tous les autres. Chaque projet la croise avec un domaine, ou mieux, avec deux."
       },
       {
         "type": "resultat",
         "titre": "Une carte qui se découpe en zoomant",
         "texte": "Des continents, puis des familles, puis des domaines. Chaque nouveau projet y ajoute sa montagne et ses liens."
+      }
+    ]
+  },
+  {
+    "id": "ia-chez-soi",
+    "nom": "IA chez soi",
+    "aVenir": true,
+    "question": "Peut-on avoir une IA vraiment utile sans confier ses données à un tiers ?",
+    "familles": [
+      "cybersecurite",
+      "infrastructure"
+    ],
+    "etapes": [
+      {
+        "type": "probleme",
+        "titre": "Des machines encore trop chères",
+        "texte": "Faire tourner un grand modèle chez soi demande une machine puissante, hors de portée pour l'instant."
+      },
+      {
+        "type": "probleme",
+        "titre": "Des modèles locaux encore limités",
+        "texte": "Ceux qui tiennent sur une machine ordinaire ne sont pas encore assez performants pour tout faire."
       }
     ]
   }

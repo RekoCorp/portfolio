@@ -1,0 +1,57 @@
+[
+  {
+    "titre": "L'humain choisit, la machine exécute",
+    "texte": "Je ne cherche pas à battre la machine sur la technique : elle ira plus vite. Mon rôle est de choisir le but, de relier les idées, de juger et de répondre du résultat. Elle reste un outil au service de la vie quotidienne.",
+    "comparaison": {
+      "colonnes": ["", "L'humain", "La machine"],
+      "lignes": [
+        ["Intention", "Désire, lance, donne du sens", "Optimise le but qu'on lui fixe"],
+        ["Compréhension", "Saisit la portée et la valeur", "Calcule et combine très vite"],
+        ["Pensée", "Rêve et relie des idées éloignées", "Applique un savoir établi"],
+        ["Goût", "A un vécu et une culture", "Imite"],
+        ["Direction", "Voit l'ensemble", "Exécute la technique"],
+        ["Responsabilité", "Assume les choix", "Ne répond de rien"]
+      ]
+    }
+  },
+  {
+    "titre": "Mes cinq leviers",
+    "points": [
+      { "nom": "Initiative", "texte": "Je pars d'un vrai problème autour de moi, sans attendre qu'on me le demande." },
+      { "nom": "Croisement", "texte": "L'IA est le cœur. Je la relie à un domaine, ou mieux, à deux." },
+      { "nom": "Goût", "texte": "Mes préférences, mes sentiments et mon vécu donnent une âme au projet." },
+      { "nom": "Maîtrise de l'esprit", "texte": "Je me concentre à fond, puis je m'en détache. Un seul sujet rend vulnérable, la curiosité rend solide." },
+      { "nom": "Souveraineté", "texte": "Je préfère les outils que je contrôle. Chaque erreur est notée, parce que c'est elle qui apprend." }
+    ]
+  },
+  {
+    "titre": "Ce qui prouve une valeur",
+    "texte": "Sans problème à résoudre, un projet n'a pas de sens. Un diplôme reste indispensable pour les métiers réglementés. Ailleurs, un profil qui croise les domaines est un pari raisonnable, pas une garantie.",
+    "comparaison": {
+      "colonnes": ["", "Hier", "Demain"],
+      "lignes": [
+        ["Preuve", "Un examen", "Des réalisations utiles"],
+        ["Profil", "Spécialiste d'une tâche", "À la croisée de plusieurs domaines"],
+        ["Signature", "Candidat standard", "Un goût, une empreinte"],
+        ["Rôle", "Exécutant", "Chef d'orchestre"],
+        ["Mesure", "Les heures passées", "Le problème résolu"]
+      ]
+    }
+  },
+  {
+    "titre": "Comment j'apprends avec l'IA",
+    "points": [
+      { "nom": "Pratiquer", "texte": "Des simulations, des cartes mentales et des exercices, plutôt que relire ou réciter." },
+      { "nom": "Faire réexpliquer", "texte": "Des métaphores et des exemples sur mesure, jusqu'à pouvoir l'expliquer moi-même." },
+      { "nom": "Vérifier", "texte": "Contrôler les faits et les sources, toujours." },
+      { "nom": "Comprendre l'outil", "texte": "Savoir comment il fonctionne pour ne pas le subir. Il amplifie la créativité, il ne la remplace pas." }
+    ]
+  },
+  {
+    "titre": "À qui je confie mes données",
+    "points": [
+      { "nom": "Chez moi", "texte": "Ce qui est privé, familial ou confidentiel." },
+      { "nom": "Chez un tiers", "texte": "Les tâches trop lourdes pour ma machine, sans données sensibles." }
+    ]
+  }
+]

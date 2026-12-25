@@ -5,7 +5,7 @@
             quand l'appareil ne sait pas dessiner la carte.
 */
 
-import { enPhrase } from "./afficher-panneau.js";
+import { ecrireOrchestration, enPhrase } from "./afficher-panneau.js";
 import { creerElement, estUneAdresseWeb, nomsDesTypes } from "./creer-element.js";
 
 const fenetre = document.querySelector("#liste");
@@ -23,12 +23,13 @@ export function ouvrirListe() {
 function ecrireProjet(projet) {
   const article = creerElement("article", {},
     creerElement("h3", {}, projet.nom),
-    creerElement("p", {}, projet.resume),
-    creerElement("p", {}, enPhrase(projet.familles.map((famille) => famille.nom))),
+    creerElement("p", {}, projet.question),
+    creerElement("p", {}, enPhrase(["IA", ...projet.familles.map((famille) => famille.nom)])),
     creerElement("ol", {}, ...projet.etapes.map((etape) =>
       creerElement("li", {},
         creerElement("strong", {}, `${nomsDesTypes[etape.type]} : ${etape.titre}`),
-        creerElement("br"), etape.texte))));
+        creerElement("br"), etape.texte))),
+    ecrireOrchestration(projet));
   if (estUneAdresseWeb(projet.lien)) {
     article.append(creerElement("p", {}, creerElement("a", { href: projet.lien }, "Voir le projet")));
   }

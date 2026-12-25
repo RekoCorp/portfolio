@@ -37,15 +37,17 @@
   <!-- Pour les machines : adresses directes des données, sans JavaScript. -->
   <link rel="alternate" type="application/json" href="contenu/projets.json" title="Projets">
   <link rel="alternate" type="application/json" href="contenu/domaines.json" title="Domaines">
+  <link rel="alternate" type="application/json" href="contenu/boussole.json" title="Ma boussole">
 </head>
 <body data-niveau="monde">
 
   <header class="entete">
-    <div class="identite">
-      <a class="nom" href="#/">RekoCorp</a>
-      <h1>Je construis des outils simples qui rendent les gens plus libres au quotidien.</h1>
+    <a class="nom" href="#/">RekoCorp</a>
+    <div class="entete-boutons">
+      <button class="bouton" id="ouvrir-boussole" type="button">Boussole</button>
+      <button class="bouton" id="ouvrir-liste" type="button">Tout lire</button>
     </div>
-    <button class="bouton" id="ouvrir-liste" type="button">Tout lire</button>
+    <h1>Je construis des outils simples qui rendent les gens plus libres au quotidien.</h1>
   </header>
 
   <main>
@@ -66,6 +68,7 @@
       <button class="bouton" id="zoom-plus" type="button" aria-label="Zoomer">+</button>
       <button class="bouton" id="zoom-moins" type="button" aria-label="Dézoomer">−</button>
       <a class="bouton" href="#/">Monde</a>
+      <button class="bouton" id="croiser" type="button">Croiser</button>
     </div>
 
     <!-- Rempli par scripts/afficher-panneau.js quand on ouvre un lieu. -->
@@ -77,6 +80,12 @@
         <a href="contenu/projets.json">données des projets</a>.</p>
     </noscript>
   </main>
+
+  <!-- Ma vision. Le texte vient de contenu/boussole.json. -->
+  <dialog class="liste" id="boussole" aria-label="Ma boussole">
+    <form method="dialog"><button class="bouton">Revenir à la carte</button></form>
+    <div id="contenu-boussole"></div>
+  </dialog>
 
   <!-- Version texte complète : pour lire vite, au clavier ou sans carte. -->
   <dialog class="liste" id="liste" aria-labelledby="titre-liste">

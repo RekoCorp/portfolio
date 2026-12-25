@@ -7,13 +7,16 @@
     #/                      le monde
     #/continent/sciences    un continent
     #/famille/ia            une famille de domaines
+    #/croisement/bois/eau   l'IA croisée avec deux familles
     #/projet/portfolio      un projet
     #/projet/portfolio/3    sa troisième étape
   Ainsi, le bouton "retour" du téléphone fonctionne et chaque lieu se partage.
 */
 
+import { preparerBoussole } from "./afficher-boussole.js";
 import { ouvrirListe, preparerListe } from "./afficher-liste.js";
-import { fermerPanneau, mesurerPanneau, raconterContinent, raconterEtape, raconterFamille, raconterProjet } from "./afficher-panneau.js";
+import { fermerPanneau, mesurerPanneau,
+  raconterContinent, raconterCroisement, raconterEtape, raconterFamille, raconterProjet } from "./afficher-panneau.js";
 import { creerReperes, placerEtapes } from "./afficher-reperes.js";
 import { creerAltitude } from "./calculer-relief.js";
 import { creerCamera } from "./camera.js";
@@ -27,9 +30,10 @@ const scene = document.querySelector("#scene");
 const zoneDeDessin = document.querySelector("#relief");
 
 async function demarrer() {
-  const [continents, projets] = await Promise.all([
-    chargerContenu("domaines"), chargerContenu("projets"),
+  const [continents, projets, boussole] = await Promise.all([
+    chargerContenu("domaines"), chargerContenu("projets"), chargerContenu("boussole"),
   ]);
+  preparerBoussole(boussole);
   const problemes = trouverProblemes(continents, projets);
   if (problemes.length > 0) {
     // On prévient et on s'arrête : une carte à moitié juste tromperait le visiteur.
@@ -71,7 +75,7 @@ function explorer(monde, altitude, dessiner) {
 
   function suivreAdresse({ enVolant = true } = {}) {
     const lieu = lireAdresse(monde);
-    const { niveau, continent, famille, projet, numero } = lieu;
+    const { niveau, continent, famille, croisement, projet, numero } = lieu;
     document.body.dataset.niveau = niveau;
 
     if (projet !== projetOuvert) {
@@ -79,11 +83,14 @@ function explorer(monde, altitude, dessiner) {
       reperes.ouvrirSentier(projet);
     }
     reperes.marquerEtape(numero);
+    reperes.montrerCroisement(croisement ?? []);
 
     if (numero > 0) {
       raconterEtape(projet, numero);
     } else if (projet) {
       raconterProjet(projet, monde.projets);
+    } else if (croisement) {
+      raconterCroisement(croisement, tirerCroisement(monde, croisement));
     } else if (famille) {
       raconterFamille(famille, continent);
     } else if (continent) {
@@ -95,7 +102,7 @@ function explorer(monde, altitude, dessiner) {
     const panneau = mesurerPanneau();
     const destination = {
       decalageX: -panneau.largeur / scene.clientWidth,
-      decalageY: panneau.hauteur / scene.clientHeight,
+      decalageY: (panneau.hauteur - panneau.haut) / scene.clientHeight,
       ...(garderLaVue ? {} : choisirVue(lieu, panneau)),
     };
     garderLaVue = false;
@@ -107,7 +114,7 @@ function explorer(monde, altitude, dessiner) {
     }
   }
 
-  function choisirVue({ continent, famille, projet, numero }, panneau) {
+  function choisirVue({ continent, famille, croisement, projet, numero }, panneau) {
     const taille = TAILLE_DES_PROJETS;
     if (projet) {
       distanceDuProjet = camera.distancePour(0.48 * taille, 0.76 * taille, panneau);
@@ -124,6 +131,9 @@ function explorer(monde, altitude, dessiner) {
     if (projet) {
       return { x: projet.x, z: projet.z - 0.17 * taille, distance: distanceDuProjet };
     }
+    if (croisement) {
+      return cadrer([monde.coeur, ...croisement], panneau);
+    }
     if (famille) {
       return { x: famille.nomX, z: famille.nomZ, distance: camera.distancePour(0.34, 0.34, panneau) };
     }
@@ -132,6 +142,23 @@ function explorer(monde, altitude, dessiner) {
     }
     // Vu de biais, le sud paraît plus grand que le nord : on vise un peu plus au sud.
     return { x: 0, z: 0.25, distance: camera.distanceDuMonde() * 1.03 };
+  }
+
+  // Trouve la vue qui contient tous les lieux donnés.
+  function cadrer(lieux, panneau) {
+    const etendue = (cle) => {
+      const valeurs = lieux.map((lieu) => lieu[cle]);
+      const minimum = Math.min(...valeurs);
+      const maximum = Math.max(...valeurs);
+      return { milieu: (minimum + maximum) / 2, moitie: (maximum - minimum) / 2 + 1.05 };
+    };
+    const largeur = etendue("x");
+    const hauteur = etendue("z");
+    return {
+      x: largeur.milieu,
+      z: hauteur.milieu,
+      distance: camera.distancePour(largeur.moitie, hauteur.moitie, panneau),
+    };
   }
 
   // Zoomer assez près ouvre le projet. Dézoomer assez loin le referme.
@@ -144,7 +171,7 @@ function explorer(monde, altitude, dessiner) {
       }
       return;
     }
-    const seuil = camera.distancePour(0.45, 0.6, { largeur: 0, hauteur: 0 });
+    const seuil = camera.distancePour(0.45, 0.6, { largeur: 0, hauteur: 0, haut: 0 });
     if (!pointZoome || distance > seuil) {
       return;
     }
@@ -166,6 +193,9 @@ function explorer(monde, altitude, dessiner) {
 
   document.querySelector("#zoom-plus").addEventListener("click", () => zoomerParBouton(0.6));
   document.querySelector("#zoom-moins").addEventListener("click", () => zoomerParBouton(1.65));
+  document.querySelector("#croiser").addEventListener("click", () => {
+    location.hash = tirerCroisement(monde, lireAdresse(monde).croisement ?? []);
+  });
   suivreGestes(scene, camera, accorderAdresseAuZoom);
 
   // Déjà sur le monde, "Monde" ne change pas l'adresse : on recentre quand même.
@@ -184,6 +214,17 @@ function explorer(monde, altitude, dessiner) {
   suivreAdresse();
 }
 
+// Choisit deux familles de deux continents différents, hors technologie.
+function tirerCroisement(monde, precedent) {
+  const [, ...continents] = monde.continents;
+  const tirer = (liste) => liste[Math.floor(Math.random() * liste.length)];
+  const premier = tirer(continents);
+  const second = tirer(continents.filter((continent) => continent !== premier));
+  const familles = [premier, second].map((continent) =>
+    tirer(continent.familles.filter((famille) => !precedent.includes(famille))));
+  return `#/croisement/${familles.map((famille) => famille.id).join("/")}`;
+}
+
 function lireAdresse(monde) {
   const [sorte, identifiant, numeroEcrit] = location.hash.replace(/^#\/?/, "").split("/");
   const projet = sorte === "projet" ? monde.projets.find(({ id }) => id === identifiant) : undefined;
@@ -192,6 +233,15 @@ function lireAdresse(monde) {
     const estValide = Number.isInteger(numero) && numero >= 1 && numero <= projet.etapes.length;
     return { niveau: "projet", projet, numero: estValide ? numero : 0 };
   }
+  if (sorte === "croisement") {
+    const croisement = [identifiant, numeroEcrit]
+      .map((id) => monde.familles.find((famille) => famille.id === id))
+      .filter(Boolean);
+    if (croisement.length === 2) {
+      return { niveau: "lieu", croisement, projet: null, numero: 0 };
+    }
+  }
+
   const famille = sorte === "famille" ? monde.familles.find(({ id }) => id === identifiant) : undefined;
   const continent = famille
     ? monde.continents.find(({ familles }) => familles.includes(famille))

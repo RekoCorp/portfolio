@@ -4,9 +4,11 @@
   PRODUIT : les mêmes, avec une position (x : est-ouest, z : nord-sud).
 
   Le premier continent du fichier est au centre : la technologie. Les autres
-  l'entourent. Un projet se dresse dans sa première famille, tourné vers la suivante.
+  l'entourent. L'IA est le cœur : elle est reliée à tout. Un projet se dresse dans sa
+  première famille, tourné vers la suivante.
 */
 
+export const ID_DU_COEUR = "ia";
 const ANGLE_OR = 2.4; // En radians. Comme les graines d'un tournesol : dense, jamais aligné.
 const ESPACE_ENTRE_FAMILLES = 0.35;
 const PLACE_PAR_CONTINENT = 2.25;
@@ -22,11 +24,17 @@ export function placerMonde(listeDesContinents, listeDesProjets, ecranVertical) 
     famille.projets = projets.filter((projet) => projet.familles.includes(famille));
     placerNom(famille);
   }
+  for (const continent of continents) {
+    // Une montagne porte son étiquette vers le nord : le nom descend au sud.
+    const porteUnProjet = projets.some((projet) => continent.familles.includes(projet.familles[0]));
+    continent.nomZ = continent.z + (porteUnProjet ? 0.38 : 0);
+  }
 
   return {
     continents,
     familles,
     projets,
+    coeur: familles.find((famille) => famille.id === ID_DU_COEUR) ?? familles[0],
     limites: {
       demiLargeur: Math.max(...familles.map((famille) => Math.abs(famille.x))) + 0.42,
       demiHauteur: Math.max(...familles.map((famille) => Math.abs(famille.z))) + 0.42,

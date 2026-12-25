@@ -44,9 +44,10 @@
   z-index: 3;
   inset: 0 0 auto;
   display: flex;
-  align-items: flex-start;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: var(--espace-moyen);
+  gap: 0.4rem var(--espace-petit);
   padding: calc(var(--espace-moyen) + env(safe-area-inset-top)) var(--espace-moyen) 0;
   /* Laisse passer les gestes vers la carte, sauf sur les boutons. */
   pointer-events: none;
@@ -57,6 +58,11 @@
   pointer-events: auto;
 }
 
+.entete-boutons {
+  display: flex;
+  gap: var(--espace-petit);
+}
+
 .nom {
   text-shadow: 0 0 4px rgb(255 253 248 / 0.95), 0 0 9px rgb(255 253 248 / 0.8);
   font-weight: 700;
@@ -64,7 +70,9 @@
 }
 
 h1 {
-  max-width: 19ch;
+  /* Prend toute une ligne, sous le nom et les boutons. */
+  flex-basis: 100%;
+  padding-right: max(0px, calc(100% - 19ch));
   font-size: clamp(1.15rem, 0.85rem + 1.25vw, 1.95rem);
   font-weight: 700;
   font-stretch: var(--largeur-titre);
@@ -157,6 +165,13 @@ body:not([data-detail="continents"]) h1 {
   background: var(--couleur-papier);
 }
 
+/* Un projet à venir : prévu, pas encore prouvé. */
+.repere-projet.est-a-venir {
+  border: 2px dashed var(--couleur-sentier);
+  background: var(--couleur-papier);
+  color: var(--couleur-sentier);
+}
+
 .repere-etape {
   display: grid;
   place-items: center;
@@ -202,9 +217,22 @@ body:not([data-niveau="projet"]) .trace-sentier,
 [data-niveau="projet"] .nom-lieu,
 [data-niveau="projet"] .repere-projet,
 [data-niveau="projet"] .trace-artere,
+[data-niveau="projet"] .trace-coeur,
 [data-niveau="projet"] .trace-lien,
 [data-niveau="projet"] .trace-route {
   display: none;
+}
+
+/* Les familles d'un croisement restent visibles à tous les niveaux. */
+[data-niveau="lieu"][data-detail] .nom-famille.est-choisi {
+  display: grid;
+  max-width: 9rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  background: var(--couleur-papier);
+  font-size: 1rem;
+  text-shadow: none;
+  z-index: 1;
 }
 
 /* Les points du projet arrivent l'un après l'autre. */
@@ -228,7 +256,18 @@ body:not([data-niveau="projet"]) .trace-sentier,
   stroke-linejoin: round;
 }
 
-/* La technologie irrigue tous les continents. */
+/* L'IA est au cœur de chaque projet. */
+.trace-coeur {
+  stroke: var(--couleur-papier);
+  stroke-width: 3;
+}
+
+.trace-croisement {
+  stroke: var(--couleur-sentier);
+  stroke-width: 5;
+}
+
+/* L'IA irrigue tous les continents. */
 .trace-artere {
   stroke: rgb(255 253 248 / 0.55);
   stroke-width: 2;
@@ -292,6 +331,12 @@ body:not([data-detail="continents"]) .aide {
 
 @media (max-width: 47.99rem) {
   /* De loin, de petites étiquettes : elles ne doivent pas cacher la carte. */
+  /* L'aide passe au-dessus des boutons : la ligne est trop courte pour les deux. */
+  .aide {
+    bottom: calc(4.5rem + env(safe-area-inset-bottom));
+    max-width: none;
+  }
+
   [data-detail="continents"] .repere-projet {
     min-height: 28px;
     padding-inline: 0.5rem;
@@ -305,11 +350,10 @@ body:not([data-detail="continents"]) .aide {
     inset: -4px -6px -12px;
   }
 
-  /* Sur téléphone, le panneau occupe le bas : les boutons montent à droite. */
+  /* Le panneau occupe le bas : les boutons se posent juste au-dessus.
+     Sa hauteur est mesurée par scripts/afficher-panneau.js. */
   body:not([data-niveau="monde"]) .zoom {
-    top: calc(4.75rem + env(safe-area-inset-top));
-    bottom: auto;
-    flex-direction: column;
+    bottom: calc(var(--hauteur-panneau, 0px) + var(--espace-petit));
   }
 }
 

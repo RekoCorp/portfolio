@@ -20,6 +20,8 @@ export function creerReperes(monde, altitude, camera) {
   const coucheDesTraces = document.querySelector("#traces");
   let reperesDuSentier = [];
   let tracesDuSentier = [];
+  let reperesChoisis = [];
+  let traceDuCroisement = [];
 
   // ancrage : quelle partie du repère touche le point. "centre" ou "pied".
   const poser = (element, x, z, ancrage = "centre") => {
@@ -37,7 +39,7 @@ export function creerReperes(monde, altitude, camera) {
   const reperesParDetail = {
     continents: monde.continents.map((continent) => poser(
       creerElement("a", { class: "repere nom-lieu nom-continent", href: `#/continent/${continent.id}` }, continent.nom),
-      continent.x, continent.z)),
+      continent.x, continent.nomZ)),
     familles: monde.familles.map((famille) => poser(
       creerElement("a", { class: "repere nom-lieu nom-famille", href: `#/famille/${famille.id}` }, famille.nom),
       famille.nomX, famille.nomZ)),
@@ -49,13 +51,14 @@ export function creerReperes(monde, altitude, camera) {
     })),
   };
   const reperesDesProjets = monde.projets.map((projet) => poser(
-    creerElement("a", { class: "repere repere-projet", href: `#/projet/${projet.id}` }, projet.nom),
+    creerElement("a", { class: `repere repere-projet ${projet.aVenir ? "est-a-venir" : ""}`, href: `#/projet/${projet.id}` }, projet.nom),
     projet.x, projet.z, "pied"));
 
-  const [centre, ...autresContinents] = monde.continents;
   const tracesDuMonde = [
-    // La technologie est reliée à tout le reste.
-    ...autresContinents.map((continent) => tracer("trace-artere", suivreRelief(centre, continent, altitude, 24))),
+    // L'IA est le cœur : elle irrigue chaque continent et chaque projet.
+    ...monde.continents.slice(1).map((continent) =>
+      tracer("trace-artere", suivreRelief(monde.coeur, continent, altitude, 24))),
+    ...monde.projets.map((projet) => tracer("trace-coeur", suivreRelief(monde.coeur, projet, altitude, 24))),
     // Un projet est relié à toutes les familles qu'il croise.
     ...monde.projets.flatMap((projet) => projet.familles.slice(1).map((famille) =>
       tracer("trace-lien", suivreRelief(projet, famille, altitude, 24)))),
@@ -101,6 +104,23 @@ export function creerReperes(monde, altitude, camera) {
     });
   }
 
+  // Relie l'IA et deux familles en triangle. Une liste vide efface le triangle.
+  function montrerCroisement(familles) {
+    reperesChoisis.forEach(({ element }) => element.classList.remove("est-choisi"));
+    traceDuCroisement.forEach(({ element }) => element.remove());
+    reperesChoisis = [];
+    traceDuCroisement = [];
+    if (familles.length === 0) {
+      return;
+    }
+
+    const sommets = [monde.coeur, ...familles];
+    reperesChoisis = sommets.map((famille) => reperesParDetail.familles[monde.familles.indexOf(famille)]);
+    reperesChoisis.forEach(({ element }) => element.classList.add("est-choisi"));
+    traceDuCroisement = [tracer("trace-croisement", sommets.flatMap((famille, rang) =>
+      suivreRelief(famille, sommets[(rang + 1) % sommets.length], altitude, 24)))];
+  }
+
   // numero : 1 pour la première étape, 0 pour aucune.
   function marquerEtape(numero) {
     reperesDuSentier.forEach(({ element }, rang) => {
@@ -133,10 +153,13 @@ export function creerReperes(monde, altitude, camera) {
         ...reperesParDetail[detail],
         ...(detail === "domaines" ? reperesParDetail.familles : []),
         ...reperesDesProjets,
+        ...reperesChoisis,
       ];
     visibles.forEach(placerRepere);
 
-    const traces = document.body.dataset.niveau === "projet" ? tracesDuSentier : tracesDuMonde;
+    const traces = document.body.dataset.niveau === "projet"
+      ? tracesDuSentier
+      : [...tracesDuMonde, ...traceDuCroisement];
     for (const { element, points } of traces) {
       element.setAttribute("points", points.map((point) =>
         camera.projeter(...point).map((pixel) => pixel.toFixed(1)).join(",")).join(" "));
@@ -155,7 +178,7 @@ export function creerReperes(monde, altitude, camera) {
     }
   }
 
-  return { placer, ouvrirSentier, marquerEtape };
+  return { placer, ouvrirSentier, marquerEtape, montrerCroisement };
 }
 
 // Le sentier monte en lacets sur le versant visible, du pied au sommet.

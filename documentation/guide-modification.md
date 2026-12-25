@@ -18,11 +18,15 @@ virgule **entre** les projets, jamais après le dernier.
 {
   "id": "mon-projet",
   "nom": "Nom court",
-  "resume": "Une phrase qui dit à quoi sert le projet.",
+  "question": "Quel problème réel ce projet résout-il ?",
   "date": "Janvier 2027",
-  "familles": ["infrastructure", "electricite"],
+  "familles": ["electricite", "construction"],
   "lien": "https://...",
   "vientDe": [{ "projet": "portfolio", "apport": "Ce que j'en ai réutilisé." }],
+  "orchestration": "Ce que j'ai choisi, refusé et assumé.",
+  "execution": "Ce que la machine a fait.",
+  "outils": "Avec quoi.",
+  "effet": "Ce que ça change pour quelqu'un.",
   "etapes": [
     { "type": "probleme", "titre": "...", "texte": "..." },
     { "type": "erreur", "titre": "...", "texte": "..." },
@@ -36,7 +40,10 @@ virgule **entre** les projets, jamais après le dernier.
 - `nom` : deux ou trois mots, car il s'affiche sur la montagne.
 - `familles` : des `id` de `domaines.json`. La montagne se dresse dans la première.
 - `vientDe` : le projet qui a mené à celui-ci. Dessine la flèche rouge.
-- `date`, `lien`, `vientDe` : facultatifs.
+- L'IA est le cœur de chaque projet : ne la citez pas dans `familles`. Une famille
+  fait un duo avec elle, deux font un trio.
+- `"aVenir": true` : un projet prévu, pas encore commencé.
+- Seuls `id`, `nom`, `question`, `familles` et `etapes` sont obligatoires.
 - `type` : `probleme`, `erreur`, `decision`, `apprentissage` ou `resultat`.
 - Entre cinq et neuf étapes : assez pour raconter, assez peu pour être lu.
 
@@ -60,6 +67,11 @@ Dans `contenu/domaines.json`, une ligne correspond à une famille :
 - Le **premier continent du fichier est au centre**. Les autres l'entourent, dans
   l'ordre du fichier.
 - La couleur s'écrit `#6f9fd8` : un `#` et six caractères.
+
+## Changer ma boussole
+
+Dans `contenu/boussole.json`. Chaque section a un `titre`, puis au choix un
+`texte`, une `comparaison` (tableau) ou des `points`.
 
 ## Changer le nom, la phrase d'accueil ou le contact
 
